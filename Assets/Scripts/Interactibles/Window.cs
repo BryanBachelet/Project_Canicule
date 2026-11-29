@@ -2,7 +2,6 @@ using Canicule.Temperature;
 using UnityEngine;
 using UnityEngine.Events;
 using System;
-using UnityEditor.Localization.Plugins.XLIFF.V20;
 
 namespace Canicule
 {

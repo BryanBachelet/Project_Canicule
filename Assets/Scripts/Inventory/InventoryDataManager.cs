@@ -1,10 +1,7 @@
 using System;
 using System.Collections.Generic;
-using UnityEditor.Search;
 using UnityEngine;
 using UnityEngine.Events;
-using UnityEngine.TextCore.Text;
-using static UnityEditor.Progress;
 
 namespace Canicule
 {

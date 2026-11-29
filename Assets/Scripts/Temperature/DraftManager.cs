@@ -1,10 +1,6 @@
-using Canicule;
 using Canicule.Rooms;
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.UIElements;
-using static Canicule.DraftBehavior;
-using static UnityEditor.Progress;
 
 namespace Canicule
 {

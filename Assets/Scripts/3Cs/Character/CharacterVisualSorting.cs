@@ -31,13 +31,13 @@ namespace Canicule
 
                     if (b_isDebugActive)
                     {
-                        DisplayDebugs();
+                        //DisplayDebugs();
                     }
                 }
             }
             else
             {
-                Debug.LogWarning("No sprite renderer was found on " + collision.gameObject.name);
+                //Debug.LogWarning("No sprite renderer was found on " + collision.gameObject.name);
             }
         }
 
@@ -50,7 +50,7 @@ namespace Canicule
 
             if (b_isDebugActive)
             {
-                DisplayDebugs();
+                //DisplayDebugs();
             }
         }
 
