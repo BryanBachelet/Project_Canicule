@@ -2,6 +2,7 @@
 using Canicule.Temperature;
 using System.Collections.Generic;
 using UnityEngine.Events;
+using System;
 namespace Canicule.Rooms
 {
     [System.Serializable]
@@ -34,7 +35,7 @@ namespace Canicule.Rooms
         private const float m_appearencePointsRadiusDebug = 0.3f;
 
 
-       [SerializeField] private HeatManager m_heatManager = new HeatManager();
+        [SerializeField] private HeatManager m_heatManager = new HeatManager();
 
         private List<RoomConnection> m_roomConnectionArray = new List<RoomConnection>();
 
@@ -44,7 +45,12 @@ namespace Canicule.Rooms
 
         [HideInInspector] public UnityEvent OnDraftCreate;
         [HideInInspector] public UnityEvent OnDraftDelete;
-        private bool m_isRoomVentilate;
+
+        private HeatSource m_draftHeatSource = null;
+        private bool m_isVentilate = false;
+        private bool m_isAerate = false;
+        private int m_draftId;
+
 
         #region Unity Functions
 
@@ -71,7 +77,8 @@ namespace Canicule.Rooms
                 roomManager.OnPlayerChangeRoom.AddListener(OnPlayerChangedRoom);
             }
 
-
+            m_draftHeatSource = GetComponent<HeatSource>();
+            m_draftHeatSource.DeactiveHeatSource();
 
             InitializeWindows();
             InitializeEdgeCollider();
@@ -94,6 +101,7 @@ namespace Canicule.Rooms
             for (int i = 0; i < m_windowArray.Length; i++)
             {
                 m_windowArray[i].OnWindowOpen += OnDoorWindowOpened;
+                m_windowArray[i].OnWindowClose += OnWindowClosed;
             }
         }
 
@@ -113,13 +121,6 @@ namespace Canicule.Rooms
 
         #endregion
 
-        public void OnDoorWindowOpened()
-        {
-            if (IsADoorOpen() && IsAWindowOpen())
-            {
-                GameManager.GetDraftManager().TryCreateDraft(this);
-            }
-        }
 
         public void ActivateRoom(Interactor interactor)
         {
@@ -166,6 +167,7 @@ namespace Canicule.Rooms
 
             m_roomConnectionArray.Add(roomLink);
             roomLink.teleporter.GetDoorGeneral().OnDoorOpened.AddListener(OnDoorWindowOpened);
+            roomLink.teleporter.GetDoorGeneral().OnDoorClosed.AddListener(OnDoorClosed);
         }
 
         public void UnlinkRoomConnection(RoomConnection roomLink)
@@ -174,6 +176,7 @@ namespace Canicule.Rooms
 
             m_roomConnectionArray.Remove(roomLink);
             roomLink.teleporter.GetDoorGeneral().OnDoorOpened.RemoveListener(OnDoorWindowOpened);
+            roomLink.teleporter.GetDoorGeneral().OnDoorClosed.RemoveListener(OnDoorClosed);
         }
 
         public HeatManager GetHeatManager() { return m_heatManager; }
@@ -183,6 +186,34 @@ namespace Canicule.Rooms
         public Vector3[] GetAppearencePoint() { return m_appearencePoints; }
 
         public RoomConnection[] GetRoomsConnection() { return m_roomConnectionArray.ToArray(); }
+
+
+        public void OnDoorWindowOpened()
+        {
+            bool isWindowOpen = IsAWindowOpen();
+            if (isWindowOpen)
+            {
+                m_isVentilate = true;
+            }
+            if (IsADoorOpen() && isWindowOpen)
+            {
+                GameManager.GetDraftManager().TryCreateDraft(this);
+            }
+        }
+
+        public void OnWindowClosed()
+        {
+            if (!IsAWindowOpen())
+            {
+                GameManager.GetDraftManager().OnRoomStopVentilated(this);
+                m_isVentilate = false;
+            }
+        }
+
+        public void OnDoorClosed()
+        {
+            GameManager.GetDraftManager().OnRoomStopVentilated(this);
+        }
 
         public bool IsAWindowOpen()
         {
@@ -247,19 +278,40 @@ namespace Canicule.Rooms
 
         public bool IsRoonVentilate()
         {
-            return m_isRoomVentilate;
+            return m_isVentilate;
         }
 
-        public void SetRoomVentilate()
+        public bool IsRoomAerate()
         {
+            return m_isAerate;
+        }
+
+        public void SetRoomAerate()
+        {
+            m_isAerate = true;
+            m_draftHeatSource.ActiveHeatSource();
             OnDraftCreate?.Invoke();
-            m_isRoomVentilate = true;
         }
 
-        public void ResetRoomVentilation()
+        public void ResetRoomAeration()
         {
-            m_isRoomVentilate = false;
+            m_draftHeatSource.DeactiveHeatSource();
+            m_isAerate = false;
             OnDraftDelete?.Invoke();
+        }
+
+        public void SetDraftTemperature(float temperature)
+        {
+            m_draftHeatSource.SetTemperature(temperature);
+        }
+
+        public void SetDraftId(int id)
+        {
+            m_draftId = id;
+        }
+        public int GetDraftID()
+        {
+            return m_draftId;
         }
 
         private void OnGamePhaseChanged(GamePhase phase)
@@ -294,6 +346,8 @@ namespace Canicule.Rooms
                 }
             }
         }
+
+      
 
         #endregion
     }

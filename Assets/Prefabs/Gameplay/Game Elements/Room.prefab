@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 9031394025921462629}
   - component: {fileID: 7639162163146432415}
+  - component: {fileID: 2002412717259207928}
   m_Layer: 0
   m_Name: Room
   m_TagString: Untagged
@@ -45,9 +46,32 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Canicule.Rooms.Room
   m_roomData: {fileID: 11400000, guid: 398f81fd619361a4ebe9c8e079e6885b, type: 2}
+  m_isStartingRoom: 0
   m_appearencePoints:
   - {x: 0, y: 0, z: 0}
+  m_showAppearancePoints: 0
   m_heatManager:
     m_heatScoreResistance: 0
     m_activeTemperaturDebug: 0
     m_activeRegisterDebug: 0
+  OnDraftCreate:
+    m_PersistentCalls:
+      m_Calls: []
+  OnDraftDelete:
+    m_PersistentCalls:
+      m_Calls: []
+--- !u!114 &2002412717259207928
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1601921065899740015}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0890ec87fc609c64394629c00f8f88c9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Canicule.Temperature.HeatSource
+  m_temperature: 0
+  m_isActive: 0
+  baseHeatScoreRatio: 1

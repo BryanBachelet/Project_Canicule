@@ -39,10 +39,5 @@ namespace Canicule
             m_teleporterCmpt.DeactiveTeleportCollider();
         }
 
-        public void DeleteDraft()
-        {
-            m_doorCmpt.DeleteDraft();
-        }
-
     }
 }

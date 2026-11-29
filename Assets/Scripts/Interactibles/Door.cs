@@ -14,9 +14,7 @@ namespace Canicule
         private const string closingStateNameAnimator = "Closing";
 
         private DoorGeneral m_doorGeneral;
-        [SerializeField] private GameObject m_draftPrefab = null;
-        private DraftBehavior m_draftBehavior = null;
-        private bool m_isDraftActive;
+        [SerializeField] private GameObject m_draftVfx = null;
 
         [SerializeField] private TimerObject m_timerDrawDraftCloseDoor;
         [SerializeField] private float m_rateDoorCloseOfDraft = .1f;
@@ -26,10 +24,14 @@ namespace Canicule
         public override void Start()
         {
             base.Start();
+            
             m_animator = GetComponent<Animator>();
             m_doorGeneral = GetComponentInParent<DoorGeneral>();
-            SetAnimatorBools();
             m_doorSlamEmitter = GetComponent<StudioEventEmitter>();
+
+            SetAnimatorBools();
+            m_roomOwner.OnDraftCreate.AddListener(OnDraftCreated);
+            m_roomOwner.OnDraftDelete.AddListener(OnDraftDestroy);
         }
 
         protected override void Interact()
@@ -58,10 +60,6 @@ namespace Canicule
         {
             m_bIsDoorOpen = false;
             m_doorGeneral.OnDoorClosed?.Invoke();
-            if (m_isDraftActive)
-            {
-                GameManager.GetDraftManager().OnDoorClosed(m_doorGeneral);
-            }
             SwitchDoorState();
         }
 
@@ -124,7 +122,7 @@ namespace Canicule
 
         private void UpdateDraftDoor()
         {
-            if (!m_isDraftActive) return;
+            if (!m_roomOwner.IsRoomAerate()) return;
 
             if (m_timerDrawDraftCloseDoor.UpdateTimer())
             {
@@ -139,41 +137,23 @@ namespace Canicule
 
         private void SlamDoor()
         {
-            GameManager.GetDraftManager().OnDoorClosed(m_doorGeneral);
             CloseDoor();
             m_doorGeneral.OpenLinkDoor();
             m_doorSlamEmitter.Play();
         }
 
-        public void CreateDraft(Room starterRoom, Room enderRoom)
-        {
-            GameObject draftInstance = GameObject.Instantiate(m_draftPrefab, m_doorGeneral.transform);
-            DraftBehavior draftBehavior = draftInstance.GetComponent<DraftBehavior>();
-
-            DraftBehavior.DraftData draftDataA = new DraftBehavior.DraftData();
-            draftDataA.door = this;
-            draftDataA.room = starterRoom;
-
-            DraftBehavior.DraftData draftDataB = new DraftBehavior.DraftData();
-            Door linkDoor = m_doorGeneral.m_doorLink.m_doorCmpt;
-            draftDataB.door = linkDoor;
-            draftDataB.room = enderRoom;
-
-            draftBehavior.InitDraft(draftDataA, draftDataB, m_roomOwner);
-            m_draftBehavior = draftBehavior;
-            m_isDraftActive = true;
-        }
-
-        public void DeleteDraft()
-        {
-            m_draftBehavior.DestroyDraft();
-            m_draftBehavior = null;
-            m_isDraftActive = false;
-        }
-
-        public bool IsDraftActive() { return m_isDraftActive; }
+        public bool IsDraftActive() { return m_roomOwner.IsRoomAerate(); }
         public bool IsOpen() { return m_bIsDoorOpen; }
 
+
+        public void OnDraftCreated()
+        {
+            m_draftVfx.SetActive(true);
+        }
+        public void OnDraftDestroy()
+        {
+            m_draftVfx.SetActive(false);
+        }
     }
 }
 

@@ -59,7 +59,7 @@ namespace Canicule
             OnWindowClose += ChangeWindowSpriteToClose;
             GameManager.GetNightDayManager().OnStartNight += UpdateHeatRatio;
             GameManager.GetNightDayManager().OnEndNight += UpdateHeatRatio;
-           
+
         }
 
         private void OnDisable()
@@ -81,7 +81,7 @@ namespace Canicule
             {
                 Monster monsterCmpt = GameManager.GetMonster();
                 float distance = Vector3.Distance(transform.position, monsterCmpt.transform.position);
-                if (distance < m_radiusSafeArea && monsterCmpt.GetState() != (MonsterState.DISAPPEAR)  && monsterCmpt.GetState() != (MonsterState.NONE))
+                if (distance < m_radiusSafeArea && monsterCmpt.GetState() != (MonsterState.DISAPPEAR) && monsterCmpt.GetState() != (MonsterState.NONE))
                 {
                     monsterCmpt.ChangeState(MonsterState.DISAPPEAR);
                 }
@@ -90,7 +90,6 @@ namespace Canicule
             {
                 m_isSafeAreaActive = false;
             }
-
         }
 
         public void OnTriggerEnter(Collider other)
@@ -118,18 +117,14 @@ namespace Canicule
             {
                 OnWindowClose?.Invoke();
                 m_isSafeAreaActive = false;
-                if (m_roomOwner.HasDraft())
-                {
-                    GameManager.GetDraftManager().OnWindowClosed(m_roomOwner);
-                }
                 SetHeatRatioWindowClose();
-                m_vfxDraft.SetActive(false);
+               if(m_vfxDraft.activeSelf) m_vfxDraft.SetActive(false);
             }
             else
             {
                 OnWindowOpen?.Invoke();
                 SetHeatRatioWindowOpen();
-                if(m_roomOwner.IsRoonVentilate())
+                if (m_roomOwner.IsRoomAerate())
                 {
                     m_isSafeAreaActive = true;
                     m_vfxDraft.SetActive(true);
@@ -219,17 +214,26 @@ namespace Canicule
 
         private void OnDraftCreated()
         {
-            if (!m_isWindowClose)
-            {
-                m_isSafeAreaActive = true;
-                m_vfxDraft.SetActive(true);
-            }
+            OnRoomAerated(true);
         }
 
         private void OnDraftDestroy()
         {
-            m_isSafeAreaActive = false;
-            m_vfxDraft.SetActive(false);
+            OnRoomAerated(false);
+        }
+
+        public void OnRoomAerated(bool state)
+        {
+            m_vfxDraft.SetActive(state);
+            if (!m_isWindowClose)
+            {
+                m_isSafeAreaActive = state;
+            }
+            else
+            {
+                m_isSafeAreaActive = state;
+            }
+
         }
 
         #region Debug Functions

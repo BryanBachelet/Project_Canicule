@@ -18,5 +18,15 @@ namespace Canicule
                 return source;
             }
         }
+
+        public static float GetThresholdRatio(float min, float max, float value)
+        {
+            if(min == max)
+            { 
+                return 0;
+            }    
+            return (value - min) / (max - min);  
+        }
+
     }
 }
