@@ -37,7 +37,7 @@ namespace Canicule
             if (m_roomsList.Count < 2)
                 return null;
 
-            DraftObject draft = new DraftObject(m_roomsList.ToArray(),m_currentIndexDraft);
+            DraftObject draft = new DraftObject(m_roomsList.ToArray(), m_currentIndexDraft);
 
             m_currentIndexDraft = m_currentIndexDraft++ % m_maxIndexDraft;
             return draft;
@@ -57,6 +57,12 @@ namespace Canicule
             m_rooms = roomsArray;
             this.id = id;
             m_currentRoomActive = m_rooms.Length;
+
+            for (int i = 0; i < m_rooms.Length; i++)
+            {
+                m_rooms[i].SetDraftId(id);
+                m_rooms[i].SetRoomAerate();
+            }
         }
         public bool ContainsRoom(Room room)
         {
@@ -77,10 +83,13 @@ namespace Canicule
             {
                 if (room == m_rooms[i])
                 {
+                    room.SetDraftId(-1);
+                    room.ResetRoomAeration();
                     m_rooms[i] = null;
                     m_currentRoomActive--;
                 }
             }
+
         }
 
         public bool HasEnoughRoom()
@@ -109,6 +118,18 @@ namespace Canicule
             if (lastMaxTemperature < temperature)
             {
                 lastMaxTemperature = temperature;
+            }
+        }
+
+        public void DestroyDraft()
+        {
+            for (int i = 0; i < m_rooms.Length; i++)
+            {
+                if (null == m_rooms[i])
+                    continue;
+
+                m_rooms[i].SetDraftId(-1);
+                m_rooms[i].ResetRoomAeration();
             }
         }
     }
@@ -177,10 +198,7 @@ namespace Canicule
 
             m_draftData.Add(draft);
 
-            foreach (Room item in draft.m_rooms)
-            {
-                item.SetRoomAerate();
-            }
+            Debug.Log($"[Draft] Draft is has been create. Only {draft.GetCurrentRoomActive()} rooms left in the draft");
         }
 
         private void FindOpenRoom(Room starterRoom)
@@ -279,19 +297,25 @@ namespace Canicule
             }
 
             DraftObject draft = GetDraft(room.GetDraftID());
+            if (null == draft)
+                return;
+
             draft.RemoveRoom(room);
             for (int i = 0; i < draft.m_rooms.Length; i++)
             {
                 if (null == draft.m_rooms[i]) continue;
 
-                if (_IsRoomShouldBeRevomed(draft.m_rooms[i]))
+                if (!_IsRoomShouldBeRevomed(draft.m_rooms[i]))
                 {
                     continue;
                 }
                 draft.RemoveRoom(draft.m_rooms[i]);
+                Debug.Log($"[Draft] Room has been remove. Only {draft.GetCurrentRoomActive()} rooms left in the draft");
                 if (!draft.HasEnoughRoom())
                 {
                     m_draftData.Remove(draft);
+                    draft.DestroyDraft();
+                    Debug.Log("[Draft] Draft has been destroy");
                     return;
                 }
             }

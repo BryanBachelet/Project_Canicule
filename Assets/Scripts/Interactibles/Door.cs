@@ -75,6 +75,7 @@ namespace Canicule
             }
 
             UpdateAnimatorDoor();
+            SetAnimatorBools();
         }
 
         public void SetDoorOpen()

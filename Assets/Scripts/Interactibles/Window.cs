@@ -2,6 +2,7 @@ using Canicule.Temperature;
 using UnityEngine;
 using UnityEngine.Events;
 using System;
+using UnityEditor.Localization.Plugins.XLIFF.V20;
 
 namespace Canicule
 {
@@ -224,14 +225,16 @@ namespace Canicule
 
         public void OnRoomAerated(bool state)
         {
-            m_vfxDraft.SetActive(state);
+         
             if (!m_isWindowClose)
             {
                 m_isSafeAreaActive = state;
+                m_vfxDraft.SetActive(state);
             }
             else
             {
                 m_isSafeAreaActive = state;
+                m_vfxDraft.SetActive(false);
             }
 
         }
