@@ -149,7 +149,11 @@ namespace Canicule
 
         public void OnDraftCreated()
         {
-            m_draftVfx.SetActive(true);
+            if(IsOpen())
+            {
+                m_draftVfx.SetActive(true);
+            }
+           
         }
         public void OnDraftDestroy()
         {
