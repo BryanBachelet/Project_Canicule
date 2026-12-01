@@ -1,3 +1,4 @@
+using BorsalinoTools;
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -30,6 +31,24 @@ namespace Canicule
 
         private bool m_isInventoryOpen = false;
         private InventoryDisplayMode m_displayMode;
+
+
+#if UNITY_EDITOR || UNITY_DEVELOPEMENT
+        private const string m_addMoneyCommandStr = "AddMoney";
+        private const string m_setMoneyCommandStr = "SetMoney";
+#endif
+
+        #region Unity Function
+        public void Start()
+        {
+#if UNITY_EDITOR || UNITY_DEVELOPEMENT
+            CommandsConsole.OnCommandCall += OnCommandEnter;
+            CommandsConsole.RegisterCommand(m_addMoneyCommandStr);
+            CommandsConsole.RegisterCommand(m_setMoneyCommandStr);
+#endif
+        }
+
+        #endregion
 
         public void OpenInventory()
         {
@@ -310,5 +329,23 @@ namespace Canicule
             m_displayedInventory.Clear();
         }
         #endregion
+
+#if UNITY_EDITOR || UNITY_DEVELOPEMENT
+        public void OnCommandEnter(string commandStr, params object[] args)
+        {
+            if (commandStr == m_addMoneyCommandStr)
+            {
+                int priceToAdd = CommandsConsole.IsInteger(args[0]);
+                SetPlayerBalance(GetPlayerBalance() + priceToAdd);
+            }
+
+            if (commandStr == m_setMoneyCommandStr)
+            {
+                int priceToAdd = CommandsConsole.IsInteger(args[0]);
+                SetPlayerBalance(priceToAdd);
+            }
+        }
+
+#endif
     }
 }
