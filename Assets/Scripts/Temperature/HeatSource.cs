@@ -4,11 +4,12 @@ namespace Canicule.Temperature
 {
     public class HeatSource : MonoBehaviour
     {
-        [SerializeField] private float m_temperature;
-
+        [SerializeField] private string m_name = "";
+        [SerializeField] private float m_temperature = 0.0f;
         [SerializeField] private bool m_isActive = true;
+        [SerializeField] private float m_baseHeatScoreRatio = 1.0f;
 
-        [SerializeField] private float baseHeatScoreRatio = 1.0f;
+        [SerializeField] private bool m_deactiveAutomaticRegistering = false;
 
         private Rooms.Room m_room;
 
@@ -23,8 +24,11 @@ namespace Canicule.Temperature
 
             if (!m_room) return;
 
-            HeatManager heatManager = m_room.GetHeatManager();
-            heatManager.RegisterHeatSource(this);
+            if (!m_deactiveAutomaticRegistering)
+            {
+                HeatManager heatManager = m_room.GetHeatManager();
+                heatManager.RegisterHeatSource(this);
+            }
         }
         #endregion
 
@@ -41,9 +45,9 @@ namespace Canicule.Temperature
 
             float m_heatScore = baseHeatScore + ((m_temperature - refTemperature) * HeatGeneralData.GetRatioPerDegreeGap());
 #if UNITY_EDITOR || UNITY_DEVELOPMENT
-            m_lastHeatScore = m_heatScore * baseHeatScoreRatio;
+            m_lastHeatScore = m_heatScore * m_baseHeatScoreRatio;
 #endif
-            return m_heatScore * baseHeatScoreRatio;
+            return m_heatScore * m_baseHeatScoreRatio;
         }
 
         public void ActiveHeatSource() { m_isActive = true; }
@@ -59,7 +63,12 @@ namespace Canicule.Temperature
 
         public void SetTemperatureScoreRatio(float scoreRatio)
         {
-            baseHeatScoreRatio = Mathf.Clamp(scoreRatio, 0.001f, float.MaxValue);
+            m_baseHeatScoreRatio = Mathf.Clamp(scoreRatio, 0.001f, float.MaxValue);
+        }
+
+        public void SetDeactivateAutomaticRegisteringOption(bool state)
+        {
+            m_deactiveAutomaticRegistering = state;
         }
 
 #region Debug Functions

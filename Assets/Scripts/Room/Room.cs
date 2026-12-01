@@ -23,7 +23,7 @@ namespace Canicule.Rooms
         }
     }
 
-
+    [DefaultExecutionOrder(-1)]
     public class Room : MonoBehaviour
     {
         [SerializeField] private RoomData m_roomData;
@@ -36,6 +36,7 @@ namespace Canicule.Rooms
 
 
         [SerializeField] private HeatManager m_heatManager = new HeatManager();
+        private HeatSource m_roomNeighborHeatSource = null;
 
         private List<RoomConnection> m_roomConnectionArray = new List<RoomConnection>();
 
@@ -77,9 +78,7 @@ namespace Canicule.Rooms
             }
             roomManager.OnPlayerChangeRoom.AddListener(OnPlayerChangedRoom);
 
-            m_draftHeatSource = GetComponent<HeatSource>();
-            m_draftHeatSource.DeactiveHeatSource();
-
+            InitializeHeatSource();
             InitializeWindows();
             InitializeEdgeCollider();
         }
@@ -88,12 +87,24 @@ namespace Canicule.Rooms
             if (GameManager.GetCurrentGamePhase() == GamePhase.NIGHT)
             {
                 m_heatManager.UpdateHeatManager();
+                m_roomNeighborHeatSource.SetTemperature(m_heatManager.GetDegree());
             }
 
         }
         #endregion
 
         #region Inits Functions
+
+        public void InitializeHeatSource()
+        {
+            HeatSource[] heatSourcesCmpt = GetComponents<HeatSource>();
+            m_draftHeatSource = heatSourcesCmpt[0];
+            m_draftHeatSource.DeactiveHeatSource();
+
+            m_roomNeighborHeatSource = heatSourcesCmpt[1];
+            m_roomNeighborHeatSource.SetDeactivateAutomaticRegisteringOption(true);
+            m_heatManager.UnregisterHeatSource(m_roomNeighborHeatSource);
+        }
 
         public void InitializeWindows()
         {
@@ -168,6 +179,8 @@ namespace Canicule.Rooms
             m_roomConnectionArray.Add(roomLink);
             roomLink.teleporter.GetDoorGeneral().OnDoorOpened.AddListener(OnDoorWindowOpened);
             roomLink.teleporter.GetDoorGeneral().OnDoorClosed.AddListener(OnDoorClosed);
+
+            roomLink.roomLink.GetHeatManager().RegisterHeatSource(m_roomNeighborHeatSource);
         }
 
         public void UnlinkRoomConnection(RoomConnection roomLink)
@@ -177,6 +190,8 @@ namespace Canicule.Rooms
             m_roomConnectionArray.Remove(roomLink);
             roomLink.teleporter.GetDoorGeneral().OnDoorOpened.RemoveListener(OnDoorWindowOpened);
             roomLink.teleporter.GetDoorGeneral().OnDoorClosed.RemoveListener(OnDoorClosed);
+
+            roomLink.roomLink.GetHeatManager().UnregisterHeatSource(m_roomNeighborHeatSource);
         }
 
         public HeatManager GetHeatManager() { return m_heatManager; }

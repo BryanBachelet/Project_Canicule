@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 9031394025921462629}
   - component: {fileID: 7639162163146432415}
   - component: {fileID: 2002412717259207928}
+  - component: {fileID: 1195147267276166751}
   m_Layer: 0
   m_Name: Room
   m_TagString: Untagged
@@ -72,6 +73,25 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0890ec87fc609c64394629c00f8f88c9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Canicule.Temperature.HeatSource
+  m_name: Draft
   m_temperature: 0
   m_isActive: 0
-  baseHeatScoreRatio: 1
+  m_baseHeatScoreRatio: 1
+  m_deactiveAutomaticRegistering: 0
+--- !u!114 &1195147267276166751
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1601921065899740015}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0890ec87fc609c64394629c00f8f88c9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Canicule.Temperature.HeatSource
+  m_name: RoomNeighbor
+  m_temperature: 0
+  m_isActive: 1
+  m_baseHeatScoreRatio: 1
+  m_deactiveAutomaticRegistering: 0
