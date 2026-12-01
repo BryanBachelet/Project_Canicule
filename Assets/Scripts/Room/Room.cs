@@ -71,7 +71,7 @@ namespace Canicule.Rooms
 
             RoomManager roomManager = GameManager.GetRoomManager();
             roomManager.RegisterRoom(this);
-            if (gameObject.activeSelf)
+            if (m_isStartingRoom)
             {
                 roomManager.SetCurrentRoomPlayer(this);
                 roomManager.OnPlayerChangeRoom.AddListener(OnPlayerChangedRoom);
