@@ -9,7 +9,7 @@ namespace Canicule
     {
         [SerializeField] private GameObject m_loseText;
         [SerializeField] private Button m_replayButton;
-        [SerializeField] private int m_sceneReplayIndex = 0;
+      //  [SerializeField] private int m_sceneReplayIndex = 0;
 
         public void CreateUI()
         {
@@ -33,7 +33,7 @@ namespace Canicule
 
         public void Replay()
         {
-            SceneManager.LoadScene(m_sceneReplayIndex);
+            SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
         }
     }
 }

@@ -629,7 +629,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1343951635438578396, guid: 5a1c9ffdfd0292b459b3c014a4d80d29, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_IntArgument
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 9104734470910230754, guid: 5a1c9ffdfd0292b459b3c014a4d80d29, type: 3}
       propertyPath: m_Name
