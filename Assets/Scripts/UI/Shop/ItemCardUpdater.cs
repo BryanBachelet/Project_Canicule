@@ -74,6 +74,10 @@ namespace Canicule
 
             m_shopManager.OnCartItemsMoved -= UpdateEmptyButtonText;
 
+        }
+
+        public void OnDestroy()
+        {
             m_shopManager.OnShopOpened -= InitialCheckForButtons;
         }
 
