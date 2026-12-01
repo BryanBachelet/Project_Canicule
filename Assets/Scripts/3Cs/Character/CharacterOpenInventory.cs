@@ -30,6 +30,9 @@ namespace Canicule
 
         public void OnRequestAnswer(InventoryRequestResult requestResult,ItemData itemData)
         {
+            if (null == m_requestStationObject)
+                return;
+
             if(requestResult == InventoryRequestResult.CANCEL)
             {
                 CancelRequest();

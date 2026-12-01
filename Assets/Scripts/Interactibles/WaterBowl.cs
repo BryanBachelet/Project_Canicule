@@ -71,10 +71,11 @@ namespace Canicule
             }
         }
 
-        public void FillBowl(float fillTimer = 0)
+        public void FillBowl(float maxFillDuration,float fillTimer = 0)
         {
             m_isBowlFill = true;
             m_bowlFillTimer = fillTimer;
+            m_bowlFillDuration = maxFillDuration;
             m_heatSource.ActiveHeatSource();
             m_spriteRenderer.sprite = m_waterBowlSprite;
 
@@ -105,7 +106,7 @@ namespace Canicule
             if(waterEffect != null && waterEffect.m_isFill)
             {
                 InitializationObject();
-                FillBowl(waterEffect.m_fillDuration);
+                FillBowl(waterEffect.m_maxFillDuration, waterEffect.m_fillDuration);
             }
         }
     }

@@ -74,8 +74,8 @@ namespace Canicule.Rooms
             if (m_isStartingRoom)
             {
                 roomManager.SetCurrentRoomPlayer(this);
-                roomManager.OnPlayerChangeRoom.AddListener(OnPlayerChangedRoom);
             }
+            roomManager.OnPlayerChangeRoom.AddListener(OnPlayerChangedRoom);
 
             m_draftHeatSource = GetComponent<HeatSource>();
             m_draftHeatSource.DeactiveHeatSource();

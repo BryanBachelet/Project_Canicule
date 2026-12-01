@@ -163,6 +163,7 @@ namespace Canicule
     public class WaterBowlEffect : InteractableEffect
     {
         public bool m_isFill;
+        public float m_maxFillDuration = 50.0f;
         [HideInInspector] public float m_fillDuration;
         public override void UseItemEffect()
         {
