@@ -5058,7 +5058,7 @@ MonoBehaviour:
   m_outlineThickness: 1
   m_draftVfx: {fileID: 5874136851067226113}
   m_timerDrawDraftCloseDoor:
-    duration: 2
+    duration: 4
     OnTimerCycleFinish:
       m_PersistentCalls:
         m_Calls: []

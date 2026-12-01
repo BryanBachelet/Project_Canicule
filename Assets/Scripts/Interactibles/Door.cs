@@ -10,14 +10,15 @@ namespace Canicule
 
         private const string openStateNameAnimator = "Open";
         private const string openingStateNameAnimator = "Opening";
-        private const string closeStateNameAnimator = "Close";
-        private const string closingStateNameAnimator = "Closing";
 
         private DoorGeneral m_doorGeneral;
         [SerializeField] private GameObject m_draftVfx = null;
 
         [SerializeField] private TimerObject m_timerDrawDraftCloseDoor;
         [SerializeField] private float m_rateDoorCloseOfDraft = .1f;
+
+        //--- Temp ---
+        private int m_drawBeforeSucess;
 
         private StudioEventEmitter m_doorSlamEmitter;
 
@@ -36,7 +37,6 @@ namespace Canicule
 
         protected override void Interact()
         {
-            m_doorGeneral.OpenLinkDoor();
             if (!m_bIsDoorOpen)
             {
                 OpenDoor();
@@ -45,6 +45,7 @@ namespace Canicule
             {
                 CloseDoor();
             }
+            m_doorGeneral.OpenLinkDoor();
 
             base.Interact();
         }
@@ -74,7 +75,6 @@ namespace Canicule
                 m_doorGeneral.DeactiveTP();
             }
 
-            UpdateAnimatorDoor();
             SetAnimatorBools();
         }
 
@@ -99,6 +99,7 @@ namespace Canicule
                 return;
             }
             UpdateDraftDoor();
+            
         }
 
         public void OnEnable()
@@ -106,19 +107,14 @@ namespace Canicule
             SetAnimatorBools();
         }
 
-        private void UpdateAnimatorDoor()
-        {
-            if (!m_animator) return;
-
-            m_animator.SetBool(closingStateNameAnimator, !m_bIsDoorOpen);
-            m_animator.SetBool(openingStateNameAnimator, m_bIsDoorOpen);
-        }
+  
         private void SetAnimatorBools()
         {
             if (!m_animator) return;
-
-            m_animator.SetBool(closeStateNameAnimator, !m_bIsDoorOpen);
+;
             m_animator.SetBool(openStateNameAnimator, m_bIsDoorOpen);
+            m_animator.SetBool(openingStateNameAnimator, m_bIsDoorOpen);
+            m_animator.Update(Time.deltaTime);
         }
 
         private void UpdateDraftDoor()
@@ -132,6 +128,11 @@ namespace Canicule
                 if (m_rateDoorCloseOfDraft > draw)
                 {
                     SlamDoor();
+                    m_drawBeforeSucess = 0;
+                }
+                else
+                {
+                    m_drawBeforeSucess++;
                 }
             }
         }

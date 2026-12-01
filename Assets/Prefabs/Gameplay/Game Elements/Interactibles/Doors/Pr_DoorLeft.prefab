@@ -112,10 +112,6 @@ PrefabInstance:
       propertyPath: m_SortingLayerID
       value: 940062611
       objectReference: {fileID: 0}
-    - target: {fileID: 5388321528995187922, guid: 05ba13b1c352d44478f4a9365552ee05, type: 3}
-      propertyPath: m_timerDrawDraftCloseDoor.duration
-      value: 2
-      objectReference: {fileID: 0}
     - target: {fileID: 6047277055977858946, guid: 05ba13b1c352d44478f4a9365552ee05, type: 3}
       propertyPath: m_SpriteTilingProperty.oldSize.x
       value: 0.99
