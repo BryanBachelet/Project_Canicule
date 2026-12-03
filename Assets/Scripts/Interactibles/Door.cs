@@ -55,15 +55,15 @@ namespace Canicule
         private void OpenDoor()
         {
             m_bIsDoorOpen = true;
-            m_doorGeneral.OnDoorOpened?.Invoke();
             SwitchDoorState();
+            m_doorGeneral.OnDoorOpened?.Invoke();
         }
 
         private void CloseDoor()
         {
             m_bIsDoorOpen = false;
-            m_doorGeneral.OnDoorClosed?.Invoke();
             SwitchDoorState();
+            m_doorGeneral.OnDoorClosed?.Invoke();
         }
 
         private void SwitchDoorState()
@@ -141,6 +141,8 @@ namespace Canicule
 
         private void SlamDoor()
         {
+            return;
+
             CloseDoor();
             m_doorGeneral.OpenLinkDoor();
             m_isDoorSlamming = true;

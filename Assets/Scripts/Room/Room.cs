@@ -220,8 +220,8 @@ namespace Canicule.Rooms
         {
             if (!IsAWindowOpen())
             {
-                GameManager.GetDraftManager().OnRoomStopVentilated(this);
                 m_isVentilate = false;
+                GameManager.GetDraftManager().OnRoomStopVentilated(this);
             }
         }
 
