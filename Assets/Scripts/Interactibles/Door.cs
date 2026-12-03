@@ -161,7 +161,7 @@ namespace Canicule
 
         public void OnDraftCreated()
         {
-            if(IsOpen())
+            if(IsOpen() && m_doorGeneral.GetRoonLink().IsRoomAerate())
             {
                 m_draftVfx.SetActive(true);
             }
