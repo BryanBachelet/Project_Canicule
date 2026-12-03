@@ -1,3 +1,4 @@
+using Canicule.Rooms;
 using UnityEngine;
 using UnityEngine.Events;
 
@@ -37,6 +38,11 @@ namespace Canicule
         public void DeactiveTP()
         {
             m_teleporterCmpt.DeactiveTeleportCollider();
+        }
+
+        public Room GetRoonLink()
+        {
+            return m_doorLink.m_teleporterCmpt.GetOwnerRoom();
         }
 
     }

@@ -32,7 +32,7 @@ namespace Canicule.Temperature
                 UpdateHeatSource();
             }
 
-            Debug.Log($"[Environment Heat Source] Current Outside Temperature: {GetEnvironmentTemperature()}");
+            // Debug.Log($"[Environment Heat Source] Current Outside Temperature: {GetEnvironmentTemperature()}");
             //Debug.Log("[Environment Heat Source] Day:" + m_nightDayManager.GetDay());
             //Debug.Log("[Environment Heat Source] Hour:" + m_nightDayManager.GetHourRatio());
         }

@@ -1,6 +1,7 @@
 using Canicule.Rooms;
 using UnityEngine;
 using FMODUnity;
+using System.Collections;
 namespace Canicule
 {
     public class Door : InteractibleObject
@@ -16,6 +17,7 @@ namespace Canicule
 
         [SerializeField] private TimerObject m_timerDrawDraftCloseDoor;
         [SerializeField] private float m_rateDoorCloseOfDraft = .1f;
+        private bool m_isDoorSlamming = false;
 
         //--- Temp ---
         private int m_drawBeforeSucess;
@@ -111,7 +113,7 @@ namespace Canicule
         private void SetAnimatorBools()
         {
             if (!m_animator) return;
-;
+
             m_animator.SetBool(openStateNameAnimator, m_bIsDoorOpen);
             m_animator.SetBool(openingStateNameAnimator, m_bIsDoorOpen);
             m_animator.Update(Time.deltaTime);
@@ -119,7 +121,7 @@ namespace Canicule
 
         private void UpdateDraftDoor()
         {
-            if (!m_roomOwner.IsRoomAerate()) return;
+            if (!m_roomOwner.IsRoomAerate() || !IsOpen() || !m_doorGeneral.GetRoonLink().IsRoomAerate()) return;
 
             if (m_timerDrawDraftCloseDoor.UpdateTimer())
             {
@@ -141,8 +143,17 @@ namespace Canicule
         {
             CloseDoor();
             m_doorGeneral.OpenLinkDoor();
-            m_doorSlamEmitter.Play();
+            m_isDoorSlamming = true;
         }
+
+        public void OnDoorSlam()
+        {
+            if (!m_isDoorSlamming) return;
+
+            m_doorSlamEmitter.Play();
+            m_isDoorSlamming = false;
+        }
+
 
         public bool IsDraftActive() { return m_roomOwner.IsRoomAerate(); }
         public bool IsOpen() { return m_bIsDoorOpen; }
