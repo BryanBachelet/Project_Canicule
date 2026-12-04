@@ -141,8 +141,6 @@ namespace Canicule
 
         private void SlamDoor()
         {
-            return;
-
             CloseDoor();
             m_doorGeneral.OpenLinkDoor();
             m_isDoorSlamming = true;
