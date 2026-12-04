@@ -84,7 +84,7 @@ namespace Canicule
         private void AddHour()
         {
             m_currentHour++;
-            if (m_currentHour > m_maxHour)
+            if (m_currentHour >= m_maxHour)
             {
                 m_currentHour = m_maxHour - m_currentHour;
             }
@@ -131,6 +131,7 @@ namespace Canicule
         {
             m_nightTotalTimer = 0.0f;
             m_currentHour = m_nightStartHour;
+            m_currentHour = 23;
             m_isNightActive = true;
             OnStartNight?.Invoke();
             m_dayCount++;
