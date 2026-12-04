@@ -165,7 +165,7 @@ namespace Canicule
         // Modifies exhaustion when sleep event is triggered
         private void HandleSleepStarted()
         {
-            float sleepReduction = -1 * exhaustionData.sleepDecreaseAmountOverNightRatio.Evaluate(m_nightRatio) * m_sleepQuality;
+            float sleepReduction = -1 * sleepExhaustion * exhaustionData.sleepDecreaseAmountOverNightRatio.Evaluate(m_nightRatio) * m_sleepQuality;
             ModifySleepExhaustionValue(sleepReduction);
         }
 

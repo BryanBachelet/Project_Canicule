@@ -17,7 +17,7 @@ MonoBehaviour:
   itemType: 0
   exhaustionType: 1
   itemDescription: Big hunger fix. Be careful of the sugar crash right after...
-  itemPrice: 2
+  itemPrice: 4
   b_hasBeenBoughtOnce: 0
   b_isEquipped: 0
   itemEffects:
@@ -29,9 +29,9 @@ MonoBehaviour:
     - rid: 9078439476675215633
       type: {class: ModifyHunger, ns: Canicule, asm: Assembly-CSharp}
       data:
-        m_hungerModifierAmount: -10
+        m_hungerModifierAmount: -50
     - rid: 9078439476675215639
       type: {class: ModifySleepAmountAfterXSeconds, ns: Canicule, asm: Assembly-CSharp}
       data:
-        m_amount: 20
+        m_amount: 25
         m_delay: 10

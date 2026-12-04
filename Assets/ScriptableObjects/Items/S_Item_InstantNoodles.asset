@@ -17,8 +17,9 @@ MonoBehaviour:
   itemType: 0
   exhaustionType: 1
   itemDescription: Fills the stomach, but heats up the room.
-  itemPrice: 3
+  itemPrice: 5
   b_hasBeenBoughtOnce: 0
+  b_isEquipped: 0
   itemEffects:
   - rid: 9078439476675215635
   - rid: 9078439476675215632
@@ -27,8 +28,9 @@ MonoBehaviour:
     RefIds:
     - rid: 9078439476675215632
       type: {class: ModifyRoomTemperature, ns: Canicule, asm: Assembly-CSharp}
-      data: 
+      data:
+        m_roomTemperatureModifierAmount: 0
     - rid: 9078439476675215635
       type: {class: ModifyHunger, ns: Canicule, asm: Assembly-CSharp}
       data:
-        m_hungerModifierAmount: -5
+        m_hungerModifierAmount: -30

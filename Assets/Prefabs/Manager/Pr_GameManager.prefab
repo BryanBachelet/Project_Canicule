@@ -150,7 +150,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 27ca0d676b9638c49bd05bf587f3310f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Canicule.ExhaustionManager
-  exhaustionData: {fileID: 11400000, guid: 129b6e1833282b043b989151f55eaed1, type: 2}
+  exhaustionData: {fileID: 11400000, guid: f1350ba95215f864b9a6e7de91f3f6b7, type: 2}
   m_nightRatio: 0
   m_roomTemperature: 0
   exhaustionRatio: 0
@@ -260,10 +260,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ea8c7090b1fd47c40b724bf2310fdf1f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Canicule.SleepManager
-  m_sleepData: {fileID: 11400000, guid: 30cbeca72f806344cbfb54205cabbe24, type: 2}
+  m_sleepData: {fileID: 11400000, guid: 9fa559466976ff247a99cba8e6b9b451, type: 2}
   m_roomTemperature: 0
-  b_alwaysSucceedSleep: 0
   m_sleepingUIPhase: {fileID: 0}
+  m_alwaysSucceedSleep: 0
 --- !u!114 &6443054003133940021
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -276,7 +276,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7df679b96b2c8e14299a801b9744dc48, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Canicule.WorkDataManager
-  m_WorkData: {fileID: 11400000, guid: d2642a198851bd84aacfa0a3aee08a3a, type: 2}
+  m_WorkData: {fileID: 11400000, guid: 135a3ccd797adfa4ca6d09f458eb3b80, type: 2}
 --- !u!114 &2557747493542805779
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -311,6 +311,7 @@ MonoBehaviour:
   m_nightStartHour: 18
   m_nightEndHour: 8
   m_letterHour: h
+  m_morningHour: 9
 --- !u!114 &2394902231535143013
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -404,3 +405,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 44d419d4a87da444495a341d16637250, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Canicule.DraftManager
+  m_reduceDegreePerRoom: 0.2
+  m_activeDraftDebugInfo: 0
+  m_activeVisualDraftDebug: 0

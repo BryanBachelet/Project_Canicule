@@ -17,7 +17,7 @@ MonoBehaviour:
   itemType: 0
   exhaustionType: 2
   itemDescription: Hydrates and lowers body temperature! Stay cool!
-  itemPrice: 7
+  itemPrice: 10
   b_hasBeenBoughtOnce: 0
   b_isEquipped: 0
   itemEffects:
@@ -29,9 +29,9 @@ MonoBehaviour:
     - rid: 9078439476675215644
       type: {class: ModifyThirst, ns: Canicule, asm: Assembly-CSharp}
       data:
-        m_thirstModifierAmount: -20
+        m_thirstModifierAmount: -80
     - rid: 9078439476675215646
       type: {class: ModifyBodyTemperatureDuringXSeconds, ns: Canicule, asm: Assembly-CSharp}
       data:
-        m_amount: -20
+        m_amount: -100
         m_duration: 20

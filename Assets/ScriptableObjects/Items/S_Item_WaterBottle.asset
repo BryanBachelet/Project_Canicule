@@ -17,8 +17,9 @@ MonoBehaviour:
   itemType: 0
   exhaustionType: 2
   itemDescription: Simple water bottle, stay hydrated!
-  itemPrice: 3
+  itemPrice: 5
   b_hasBeenBoughtOnce: 0
+  b_isEquipped: 0
   itemEffects:
   - rid: 9078439476675215640
   references:
@@ -27,4 +28,4 @@ MonoBehaviour:
     - rid: 9078439476675215640
       type: {class: ModifyThirst, ns: Canicule, asm: Assembly-CSharp}
       data:
-        m_thirstModifierAmount: -10
+        m_thirstModifierAmount: -100

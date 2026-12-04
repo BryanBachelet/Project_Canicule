@@ -17,7 +17,7 @@ MonoBehaviour:
   itemType: 0
   exhaustionType: 1
   itemDescription: Fills you up and hydrates a lot.
-  itemPrice: 20
+  itemPrice: 35
   b_hasBeenBoughtOnce: 0
   b_isEquipped: 0
   itemEffects:
@@ -29,8 +29,8 @@ MonoBehaviour:
     - rid: 9078439476675215633
       type: {class: ModifyHunger, ns: Canicule, asm: Assembly-CSharp}
       data:
-        m_hungerModifierAmount: -40
+        m_hungerModifierAmount: -300
     - rid: 9078439476675215640
       type: {class: ModifyThirst, ns: Canicule, asm: Assembly-CSharp}
       data:
-        m_thirstModifierAmount: -40
+        m_thirstModifierAmount: -300
