@@ -42,7 +42,7 @@ namespace Canicule.Temperature
         {
             int day = m_nightDayManager.GetDay();
             float hourRatio = m_nightDayManager.GetHourRatio();
-            float degree = m_dayTemperature[day].m_temperaturePerHour.Evaluate(hourRatio);
+            float degree = m_dayTemperature[day-1].m_temperaturePerHour.Evaluate(hourRatio);
             OnTemperatureUpdate?.Invoke(degree);
         }
 
