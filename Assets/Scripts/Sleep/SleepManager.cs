@@ -105,7 +105,7 @@ namespace Canicule
         {
             if (!m_bIsSleepTimerRunning) return;
 
-            m_sleepTimer -= Time.deltaTime;
+            m_sleepTimer -= TimerManager.GetDeltaTime();
 
             if (m_sleepTimer <= 0f)
             {

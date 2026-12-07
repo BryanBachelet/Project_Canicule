@@ -29,7 +29,7 @@ namespace Canicule
 
             if (m_betweeFadeTimer < m_durationBetweeFadeAnimation)
             {
-                m_betweeFadeTimer += Time.deltaTime;
+                m_betweeFadeTimer += TimerManager.GetDeltaTime();
             }
             else
             {

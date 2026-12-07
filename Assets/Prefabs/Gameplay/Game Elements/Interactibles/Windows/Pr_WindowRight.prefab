@@ -5023,7 +5023,7 @@ GameObject:
   m_Component:
   - component: {fileID: 7328899900423910312}
   - component: {fileID: 2047639794849939296}
-  - component: {fileID: 2980793949887904317}
+  - component: {fileID: 7471973324514724604}
   - component: {fileID: 4250368033513848821}
   m_Layer: 6
   m_Name: Pr_WindowRight
@@ -5083,7 +5083,7 @@ MonoBehaviour:
   m_radiusSafeArea: 3.39
   m_activateDebugSafeArea: 1
   m_vfxDraft: {fileID: 346790895049106082}
---- !u!114 &2980793949887904317
+--- !u!114 &7471973324514724604
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -5092,12 +5092,39 @@ MonoBehaviour:
   m_GameObject: {fileID: 7884893182611444701}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0890ec87fc609c64394629c00f8f88c9, type: 3}
+  m_Script: {fileID: 11500000, guid: cc0370839274d944c85574edd962febe, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Canicule.Temperature.HeatSource
+  m_EditorClassIdentifier: Assembly-CSharp::Canicule.Temperature.WindowHeatSource
+  m_name: 
   m_temperature: 0
   m_isActive: 1
-  baseHeatScoreRatio: 1
+  m_baseHeatScoreRatio: 1
+  m_deactiveAutomaticRegistering: 0
+  m_isWindow: 1
+  m_windowHeatScoreRatio:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: -20
+      value: 2
+      inSlope: 0.125
+      outSlope: 0.125
+      tangentMode: 34
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 20
+      value: 7
+      inSlope: 0.125
+      outSlope: 0.125
+      tangentMode: 34
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
 --- !u!61 &4250368033513848821
 BoxCollider2D:
   m_ObjectHideFlags: 0

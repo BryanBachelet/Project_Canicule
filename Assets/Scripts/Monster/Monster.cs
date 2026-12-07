@@ -305,7 +305,7 @@ namespace Canicule
 
         private void RefreshDestination()
         {
-            m_moveRefreshTimer -= Time.deltaTime;
+            m_moveRefreshTimer -= TimerManager.GetDeltaTime();
             if (m_moveRefreshTimer >= 0.0f) return;
 
             m_moveRefreshTimer = m_cooldownRefreshTimer;
@@ -324,7 +324,7 @@ namespace Canicule
             m_speedMalus = m_appearSpeedMalus.Evaluate(ratio);
             m_navMeshAgent.speed = m_speed * m_speedMalus;
 
-            m_appearTimer -= Time.deltaTime;
+            m_appearTimer -= TimerManager.GetDeltaTime();
             if (m_appearTimer > 0.0f) return;
 
             ChangeState(MonsterState.MOVE);
@@ -337,7 +337,7 @@ namespace Canicule
             m_speedMalus = m_disappearSpeedMalus.Evaluate(ratio);
             m_navMeshAgent.speed = m_speed * m_speedMalus;
 
-            m_disappearTimer -= Time.deltaTime;
+            m_disappearTimer -= TimerManager.GetDeltaTime();
             if (m_disappearTimer > 0.0f) return;
 
             ChangeState(MonsterState.NONE);

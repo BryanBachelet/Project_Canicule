@@ -44,7 +44,7 @@ namespace Canicule
         {
             if (!m_fadeOccuring) return;
 
-            m_currentFadaData.m_fadeTimer += Time.deltaTime;
+            m_currentFadaData.m_fadeTimer += TimerManager.GetDeltaTime();
             float currentRatio = m_currentFadaData.m_fadeTimer / m_currentFadaData.m_fadeInDuration;
 
             float evaluateRatio = m_currentFadaData.m_fadeInCurve.Evaluate(currentRatio);

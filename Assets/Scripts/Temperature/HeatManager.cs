@@ -41,18 +41,34 @@ namespace Canicule.Temperature
         public void UpdateHeatManager()
         {
             float nextHeatScore = m_currentHeatScore;
-
-            nextHeatScore -= m_heatScoreResistance * Time.deltaTime;
+            float tempHeatScore = 0.0f;
+           // tempHeatScore -= m_heatScoreResistance * TimerManager.GetDeltaTime();
+            bool m_hasWindow = false;
 
             for (int i = 0; i < m_heatSourcesList.Count; i++)
             {
-                float heatScore = m_heatSourcesList[i].ComputeHeatScore(m_currentDegree);
+                float heatScore = m_heatSourcesList[i].ComputeHeatScore(m_currentDegree, tempHeatScore);
                
                 if (m_activeTemperaturDebug)
                     Debug.Log($"[Temperature] Add Heat {heatScore} score from {m_heatSourcesList[i].gameObject}");
 
-                nextHeatScore += heatScore *Time.deltaTime;
+                if(m_heatSourcesList[i].IsWindow())
+                {
+                    nextHeatScore += heatScore * TimerManager.GetDeltaTime();
+                    m_hasWindow = true;
+                }
+                else
+                {
+                    tempHeatScore += heatScore ;
+                }
+               
             }
+
+            if(!m_hasWindow)
+            {
+                nextHeatScore += tempHeatScore * TimerManager.GetDeltaTime();
+            }
+
 
             if (nextHeatScore > m_nextStepHeatScore)
             {
@@ -104,6 +120,7 @@ namespace Canicule.Temperature
                 Debug.Log($"[Temperature] Register new heat source {heatSource.gameObject.name}");
 
             m_heatSourcesList.Add(heatSource);
+            m_heatSourcesList.Sort();
         }
 
         public void UnregisterHeatSource(HeatSource heatSource)
@@ -114,6 +131,7 @@ namespace Canicule.Temperature
                 Debug.Log($"[Temperature] Unregister heat source {heatSource.gameObject.name}");
 
             m_heatSourcesList.Remove(heatSource);
+            m_heatSourcesList.Sort();
         }
 
         #region Getter Functions

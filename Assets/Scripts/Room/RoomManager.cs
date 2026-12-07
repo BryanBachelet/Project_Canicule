@@ -30,11 +30,10 @@ namespace Canicule.Rooms
         [SerializeField] private EnvirommentHeatSource m_envirommentHeatSource;
 
         [Header("Debug Parameters")]
-        [SerializeField] private bool m_activeRoomDebug = false;
+        [SerializeField] private bool m_activeRoomDegreeDebug = false;
         [SerializeField] private bool m_showDebugCurrentRoom = false;
 
         [HideInInspector] public UnityEvent<Room> OnPlayerChangeRoom;
-
 
         #region Unity Function
         public void Update()
@@ -64,7 +63,7 @@ namespace Canicule.Rooms
 
             m_roomList.Add(roomToRegister);
 
-            if (m_activeRoomDebug)
+            if (m_activeRoomDegreeDebug)
             {
                 Debug.Log($"[Room] Add room {roomToRegister.gameObject.name}");
             }
@@ -77,7 +76,7 @@ namespace Canicule.Rooms
 
             m_roomList.Remove(roomToRemove);
 
-            if (m_activeRoomDebug)
+            if (m_activeRoomDegreeDebug)
             {
                 Debug.Log($"[Room] Remove room {roomToRemove.gameObject.name}");
             }
@@ -170,6 +169,15 @@ namespace Canicule.Rooms
         #endregion
 
         #region Debug Functions
+        public void OnDrawGizmos()
+        {
+            if (!m_activeRoomDegreeDebug) return;
+
+            for (int i = 0; i < m_roomList.Count; i++)
+            {
+                BorsalinoTools.ScreenDebuggerTool.AddMessage($"{m_roomList[i].name} degree: {m_roomList[i].GetRoomDegree()}",2.0f,Color.white,$"{i}");
+            }
+        }
         #endregion
     }
 }

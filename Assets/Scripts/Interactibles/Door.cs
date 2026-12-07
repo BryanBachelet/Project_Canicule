@@ -99,7 +99,7 @@ namespace Canicule
 
             m_animator.SetBool(openStateNameAnimator, m_doorShareBehavior.IsOpen());
             m_animator.SetBool(openingStateNameAnimator, m_doorShareBehavior.IsOpen());
-            m_animator.Update(Time.deltaTime);
+            m_animator.Update(TimerManager.GetDeltaTime());
         }
 
         private void SlamDoor()

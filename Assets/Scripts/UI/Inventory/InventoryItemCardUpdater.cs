@@ -17,7 +17,7 @@ namespace Canicule
 
         private void Update()
         {
-            m_rectTransform.anchoredPosition = Vector2.Lerp(m_rectTransform.anchoredPosition, m_targetPosition, m_lerpSpeed * Time.deltaTime);
+            m_rectTransform.anchoredPosition = Vector2.Lerp(m_rectTransform.anchoredPosition, m_targetPosition, m_lerpSpeed * TimerManager.GetDeltaTime());
         }
 
         public void UpdatePosition()

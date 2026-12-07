@@ -7,7 +7,7 @@ namespace Canicule
         // Increase exhaustion over time
         public virtual float IncreaseExhaustionOverTime(float exhaustion, float modifier)
         {
-            return exhaustion += modifier * Time.deltaTime;
+            return exhaustion += modifier * TimerManager.GetDeltaTime();
         }
 
         // Decrease exhaustion by an amount

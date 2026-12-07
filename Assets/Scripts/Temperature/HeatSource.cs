@@ -1,15 +1,19 @@
-﻿using UnityEngine;
+﻿using System;
+using UnityEngine;
 
 namespace Canicule.Temperature
 {
-    public class HeatSource : MonoBehaviour
+    public class HeatSource : MonoBehaviour, IComparable<HeatSource>
     {
         [SerializeField] private string m_name = "";
-        [SerializeField] private float m_temperature = 0.0f;
-        [SerializeField] private bool m_isActive = true;
-        [SerializeField] private float m_baseHeatScoreRatio = 1.0f;
+        [SerializeField] protected float m_temperature = 0.0f;
+        [SerializeField] protected bool m_isActive = true;
+        [SerializeField] protected float m_baseHeatScoreRatio = 1.0f;
 
         [SerializeField] private bool m_deactiveAutomaticRegistering = false;
+
+        [Header("Window Parameters")]
+        [SerializeField] protected bool m_isWindow;
 
         private Rooms.Room m_room;
 
@@ -32,7 +36,7 @@ namespace Canicule.Temperature
         }
         #endregion
 
-        public float ComputeHeatScore(float refTemperature)
+        public virtual float ComputeHeatScore(float refTemperature, float heatScore)
         {
             if (!m_isActive) return 0;
 
@@ -41,6 +45,10 @@ namespace Canicule.Temperature
             if (sign < 0)
             {
                 baseHeatScore = HeatGeneralData.GetNegatifHeatScoreGain();
+            }
+            else if (m_temperature == refTemperature)
+            {
+                baseHeatScore = 0;
             }
 
             float m_heatScore = baseHeatScore + ((m_temperature - refTemperature) * HeatGeneralData.GetRatioPerDegreeGap());
@@ -71,7 +79,35 @@ namespace Canicule.Temperature
             m_deactiveAutomaticRegistering = state;
         }
 
-#region Debug Functions
+        public bool IsWindow()
+        {
+            return m_isWindow;
+        }
+
+        public int CompareTo(HeatSource other)
+        {
+            if (other == null)
+                return 1;
+            if (other.m_isWindow == m_isWindow)
+            {
+                return 0;
+            }
+            else 
+            {
+                if (m_isWindow)
+                {
+                    return 1;
+                }
+                else
+                {
+                    return -1;
+                }
+            }
+
+
+        }
+
+        #region Debug Functions
 
 #if UNITY_EDITOR || UNITY_DEVELOPMENT
 
@@ -80,9 +116,11 @@ namespace Canicule.Temperature
             BorsalinoTools.ScreenDebuggerTool.AddMessage($"[HeatSource] Current temperutre {m_temperature}");
             BorsalinoTools.ScreenDebuggerTool.AddMessage($"[HeatSource] Current gain degree score point {m_lastHeatScore}");
         }
+
+
 #endif
 
-#endregion
+        #endregion
 
     }
 

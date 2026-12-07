@@ -99,7 +99,7 @@ namespace Canicule
 
             if (interactionTimer < interactionDuration)
             {
-                interactionTimer += Time.deltaTime;
+                interactionTimer += TimerManager.GetDeltaTime();
             }
             else
             {
