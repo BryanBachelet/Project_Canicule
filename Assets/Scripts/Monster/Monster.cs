@@ -49,6 +49,7 @@ namespace Canicule
         [SerializeField] private float m_appearDuration;
         [SerializeField] private AnimationCurve m_appearSpeedMalus;
         private float m_appearTimer;
+        [SerializeField] private FMODUnity.StudioEventEmitter m_monsterAppearSFX;
 
         [Header("Disappear Parameters")]
         [SerializeField] private float m_disappearDuration;
@@ -145,6 +146,7 @@ namespace Canicule
                     m_navMeshAgent.isStopped = false;
                     m_appearTimer = m_appearDuration;
                     m_navMeshAgent.SetDestination(m_target.position);
+                    m_monsterAppearSFX.Play();
                     break;
 
                 case MonsterState.DISAPPEAR:
