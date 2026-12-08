@@ -33,6 +33,8 @@ namespace Canicule
 
         [Header("Debugs")]
         [SerializeField] private bool m_activeDebugHour;
+        [SerializeField] private bool m_activeCustomNightStarting = false;
+        [SerializeField] private int m_dayStarter = 1;
 
         #region Unity Methods
         private void OnEnable()
@@ -47,6 +49,13 @@ namespace Canicule
 
         private void Start()
         {
+#if UNITY_EDITOR || UNITY_DEVELOPMENT
+            if(m_activeCustomNightStarting)
+            {
+                m_dayCount = m_dayStarter -1;
+            }
+#endif
+
             InitComponent();
             StartNight();
         }
