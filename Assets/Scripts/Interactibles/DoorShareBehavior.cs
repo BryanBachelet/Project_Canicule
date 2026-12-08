@@ -55,6 +55,8 @@ namespace Canicule
 
             m_roomSecond.OnDraftCreate.AddListener(OnDraftCreated);
             m_roomSecond.OnDraftDelete.AddListener(OnDraftDestroy);
+
+            GameManager.GetDraftManager().OnDraftEnded.AddListener(OnAnotherDraftEnded);
         }
 
 
@@ -65,6 +67,7 @@ namespace Canicule
             if (m_timerBeforeStartSlammingTest > 0)
             {
                 m_timerBeforeStartSlammingTest -= TimerManager.GetDeltaTime();
+                Debug.Log($"Too early for the Slam logic. Wait for {m_timerBeforeStartSlammingTest} seconds");
                 return;
             }
 
@@ -74,6 +77,7 @@ namespace Canicule
 
                 if (m_rateDoorSlam > draw)
                 {
+                    m_isOpen = false;
                     OnDoorSlam?.Invoke();
                 }
             }
@@ -104,6 +108,15 @@ namespace Canicule
         {
             OnDraftActive?.Invoke(false);
             m_isDraftActive = false;
+        }
+
+        public void OnAnotherDraftEnded(float pauseTimer)
+        {
+            if(m_isDraftActive)
+            {
+                m_timerBeforeStartSlammingTest = pauseTimer;
+                Debug.Log($"Pause Slam logic for {pauseTimer} seconds");
+            }
         }
 
         public bool IsOpen()
