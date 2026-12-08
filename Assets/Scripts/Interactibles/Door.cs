@@ -18,6 +18,7 @@ namespace Canicule
         [SerializeField] private TimerObject m_timerDrawDraftCloseDoor;
         [SerializeField] private float m_minDoorDraftOffsetTimer = 0;
         [SerializeField] private float m_maxDoorDraftOffsetTimer = 0;
+        [SerializeField] private float m_timerBeforeStartSlammingTest = 0;
         [SerializeField] private float m_rateDoorCloseOfDraft = .1f;
         private bool m_isDoorSlamming = false;
 
@@ -53,6 +54,7 @@ namespace Canicule
             data.minDrawTimerSlam = m_minDoorDraftOffsetTimer;
             data.maxDrawTimerSlam = m_maxDoorDraftOffsetTimer;
             data.timerDrawDraftCloseDoor = m_timerDrawDraftCloseDoor;
+            data.timerBeforeStartSlammingTest = m_timerBeforeStartSlammingTest;
         }
 
         protected override void Interact()

@@ -5064,6 +5064,7 @@ MonoBehaviour:
         m_Calls: []
   m_minDoorDraftOffsetTimer: -1
   m_maxDoorDraftOffsetTimer: 1
+  m_timerBeforeStartSlammingTest: 15
   m_rateDoorCloseOfDraft: 0.04
 --- !u!95 &435756606492641761
 Animator:

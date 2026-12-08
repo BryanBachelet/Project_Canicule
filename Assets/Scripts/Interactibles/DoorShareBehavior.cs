@@ -10,6 +10,7 @@ namespace Canicule
         public float rateDoorSlam;
         public float minDrawTimerSlam;
         public float maxDrawTimerSlam;
+        public float timerBeforeStartSlammingTest;
         public TimerObject timerDrawDraftCloseDoor;
     }
 
@@ -30,6 +31,9 @@ namespace Canicule
 
         public UnityEvent<bool> OnDraftActive = new UnityEvent<bool>();
         private float m_baseOffsetOfDraw = 0;
+        private float m_durationBeforeStartSlammingTest;
+        private float m_timerBeforeStartSlammingTest;
+        private bool m_isDraftActive;
 
         public DoorShareBehavior(DoorShareData shareData)
         {
@@ -40,10 +44,11 @@ namespace Canicule
             m_roomSecond = m_doorGeneralSecond.m_teleporterCmpt.GetOwnerRoom();
 
             m_rateDoorSlam = shareData.rateDoorSlam;
-             m_timerDrawDraftCloseDoor = shareData.timerDrawDraftCloseDoor;
+            m_timerDrawDraftCloseDoor = shareData.timerDrawDraftCloseDoor;
 
             m_baseOffsetOfDraw = Random.Range(shareData.minDrawTimerSlam, shareData.maxDrawTimerSlam);
             m_timerDrawDraftCloseDoor.duration = m_timerDrawDraftCloseDoor.duration + m_baseOffsetOfDraw;
+            m_durationBeforeStartSlammingTest = shareData.timerBeforeStartSlammingTest;
 
             m_roomMain.OnDraftCreate.AddListener(OnDraftCreated);
             m_roomMain.OnDraftDelete.AddListener(OnDraftDestroy);
@@ -56,6 +61,12 @@ namespace Canicule
         public void UpdateDoorSlam()
         {
             if (!m_roomMain.IsRoomAerate() || !m_isOpen || !m_roomSecond.IsRoomAerate()) return;
+
+            if (m_timerBeforeStartSlammingTest > 0)
+            {
+                m_timerBeforeStartSlammingTest -= TimerManager.GetDeltaTime();
+                return;
+            }
 
             if (m_timerDrawDraftCloseDoor.UpdateTimer())
             {
@@ -81,12 +92,18 @@ namespace Canicule
                 return;
             }
 
+            if(!m_isDraftActive)
+            {
+                m_timerBeforeStartSlammingTest = m_durationBeforeStartSlammingTest;
+            }        
             OnDraftActive?.Invoke(true);
+            m_isDraftActive = true;
         }
 
         public void OnDraftDestroy()
         {
             OnDraftActive?.Invoke(false);
+            m_isDraftActive = false;
         }
 
         public bool IsOpen()
