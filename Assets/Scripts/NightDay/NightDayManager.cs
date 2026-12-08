@@ -96,7 +96,7 @@ namespace Canicule
 
             if (m_currentHour == m_nightEndHour)
             {
-                FinishNight();
+                GameManager.RequestToSwitchGamePhase();
             }
         }
 

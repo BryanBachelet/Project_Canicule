@@ -8,6 +8,8 @@ namespace Canicule
         public DoorGeneral doorGeneralMain;
         public DoorGeneral doorGeneralSecond;
         public float rateDoorSlam;
+        public float minDrawTimerSlam;
+        public float maxDrawTimerSlam;
         public TimerObject timerDrawDraftCloseDoor;
     }
 
@@ -27,6 +29,7 @@ namespace Canicule
         public UnityEvent OnDoorSlam = new UnityEvent();
 
         public UnityEvent<bool> OnDraftActive = new UnityEvent<bool>();
+        private float m_baseOffsetOfDraw = 0;
 
         public DoorShareBehavior(DoorShareData shareData)
         {
@@ -37,8 +40,10 @@ namespace Canicule
             m_roomSecond = m_doorGeneralSecond.m_teleporterCmpt.GetOwnerRoom();
 
             m_rateDoorSlam = shareData.rateDoorSlam;
-            m_timerDrawDraftCloseDoor = shareData.timerDrawDraftCloseDoor;
+             m_timerDrawDraftCloseDoor = shareData.timerDrawDraftCloseDoor;
 
+            m_baseOffsetOfDraw = Random.Range(shareData.minDrawTimerSlam, shareData.maxDrawTimerSlam);
+            m_timerDrawDraftCloseDoor.duration = m_timerDrawDraftCloseDoor.duration + m_baseOffsetOfDraw;
 
             m_roomMain.OnDraftCreate.AddListener(OnDraftCreated);
             m_roomMain.OnDraftDelete.AddListener(OnDraftDestroy);

@@ -2,6 +2,7 @@ using Canicule.Rooms;
 using UnityEngine;
 using FMODUnity;
 using System.Collections;
+using UnityEngine.UI;
 namespace Canicule
 {
     public class Door : InteractibleObject
@@ -15,6 +16,8 @@ namespace Canicule
         [SerializeField] private GameObject m_draftVfx = null;
 
         [SerializeField] private TimerObject m_timerDrawDraftCloseDoor;
+        [SerializeField] private float m_minDoorDraftOffsetTimer = 0;
+        [SerializeField] private float m_maxDoorDraftOffsetTimer = 0;
         [SerializeField] private float m_rateDoorCloseOfDraft = .1f;
         private bool m_isDoorSlamming = false;
 
@@ -42,6 +45,14 @@ namespace Canicule
             m_doorShareBehavior.OnDoorSlam.AddListener(SlamDoor);
             m_doorShareBehavior.OnDraftActive.AddListener(OnDraftActive);
             m_doorShareBehavior.OnDoorChanged.AddListener(OnDoorChangeState);
+        }
+
+        public void FillDoorShareData(ref DoorShareData data)
+        {
+            data.rateDoorSlam = m_rateDoorCloseOfDraft;
+            data.minDrawTimerSlam = m_minDoorDraftOffsetTimer;
+            data.maxDrawTimerSlam = m_maxDoorDraftOffsetTimer;
+            data.timerDrawDraftCloseDoor = m_timerDrawDraftCloseDoor;
         }
 
         protected override void Interact()
