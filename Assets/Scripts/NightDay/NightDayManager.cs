@@ -52,7 +52,7 @@ namespace Canicule
 #if UNITY_EDITOR || UNITY_DEVELOPMENT
             if(m_activeCustomNightStarting)
             {
-                m_dayCount = m_dayStarter -1;
+                m_dayCount = m_dayStarter;
             }
 #endif
 

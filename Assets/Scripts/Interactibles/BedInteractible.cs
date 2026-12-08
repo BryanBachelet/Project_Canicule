@@ -7,10 +7,12 @@ namespace Canicule
     {
         private SleepManager m_sleepManager;
 
+
         [Header("Components")]
         [SerializeField] private Image m_interactionBarImg;
         [SerializeField] private Image m_interactionBackgroundImg;
         private bool m_isCooldownActive = false;
+
 
         private void Awake()
         {
