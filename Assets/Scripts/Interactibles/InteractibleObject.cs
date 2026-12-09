@@ -43,7 +43,7 @@ namespace Canicule
 
         #region Unity Function
 
-        public void Awake()
+        public virtual void Awake()
         {
             GameManager.RegisterObject(this);
             m_roomOwner = GetComponentInParent<Rooms.Room>();
