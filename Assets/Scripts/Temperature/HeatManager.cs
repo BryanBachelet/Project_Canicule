@@ -44,6 +44,7 @@ namespace Canicule.Temperature
             float tempHeatScore = 0.0f;
            // tempHeatScore -= m_heatScoreResistance * TimerManager.GetDeltaTime();
             bool m_hasWindow = false;
+            int windowCount = 1;
 
             for (int i = 0; i < m_heatSourcesList.Count; i++)
             {
@@ -54,8 +55,14 @@ namespace Canicule.Temperature
 
                 if(m_heatSourcesList[i].IsWindow())
                 {
-                    nextHeatScore += heatScore * TimerManager.GetDeltaTime();
+                    float windowMultipler = 1;
+                    if(windowCount > 1)
+                    {
+                        windowMultipler = .5f;
+                    }
+                    nextHeatScore += heatScore * windowMultipler * TimerManager.GetDeltaTime();
                     m_hasWindow = true;
+                    windowCount++;
                 }
                 else
                 {
