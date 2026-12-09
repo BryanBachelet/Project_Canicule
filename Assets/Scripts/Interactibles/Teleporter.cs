@@ -17,23 +17,6 @@ namespace Canicule
 
         private Collider2D m_colliderCmpt = null;
 
-        public override void Start()
-        {
-            base.Start();
-            m_doorGeneralCmpt = GetComponentInParent<DoorGeneral>();
-
-            if (m_roomLink == null)
-            {
-                Debug.LogError("[Door] Door don't have the linked room");
-                return;
-            }
-
-            Rooms.RoomConnection roomConnection = new Rooms.RoomConnection(m_roomLink, this);
-            m_roomOwner.LinkRoomConnection(roomConnection);
-            m_colliderCmpt = GetComponent<Collider2D>();
-            m_colliderCmpt.enabled = false;
-        }
-
         protected override void Interact()
         {
             m_roomLink.ActivateRoom(m_interactor);
@@ -49,10 +32,28 @@ namespace Canicule
             base.Interact();
         }
 
+        public void InitTeleporter()
+        {
+            m_doorGeneralCmpt = GetComponentInParent<DoorGeneral>();
+
+            if (m_roomLink == null)
+            {
+                Debug.LogError("[Door] Door don't have the linked room");
+                return;
+            }
+
+            Rooms.RoomConnection roomConnection = new Rooms.RoomConnection(m_roomLink, this);
+            m_roomOwner.LinkRoomConnection(roomConnection);
+            m_colliderCmpt = GetComponent<Collider2D>();
+            m_colliderCmpt.enabled = false;
+        }
+
         public Transform GetDoorTransformLink() { return m_teleportPoint; }
+
         public DoorGeneral GetDoorGeneral () { return m_doorGeneralCmpt; }
 
         public void ActiveTeleportCollider() { m_colliderCmpt.enabled = true; }
+
         public void DeactiveTeleportCollider() { m_colliderCmpt.enabled = false; }
 
 #if UNITY_DEVELOPMENT || UNITY_EDITOR

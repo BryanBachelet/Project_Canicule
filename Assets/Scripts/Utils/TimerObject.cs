@@ -32,7 +32,7 @@ namespace Canicule
             }
             else
             {
-                m_timer += Time.deltaTime;
+                m_timer += TimerManager.GetDeltaTime();
                 return false;
             }
         }

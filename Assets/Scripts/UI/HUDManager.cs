@@ -97,7 +97,7 @@ namespace Canicule
 
         private void UpdateTemporaryTimer()
         {
-            m_temporaryTimer -= Time.deltaTime;
+            m_temporaryTimer -= TimerManager.GetDeltaTime();
 
             if(m_temporaryTimer < 0)
             {
@@ -121,7 +121,7 @@ namespace Canicule
         {
             if (!m_infobarAC.isActiveAndEnabled)
             {
-                m_temporaryLerpTimer += Time.deltaTime;
+                m_temporaryLerpTimer += TimerManager.GetDeltaTime();
                 float timerRatio = m_temporaryLerpTimer / m_exhaustionGaugesLerpDuration;
 
                 if (b_isTemporaryTimerRunning)

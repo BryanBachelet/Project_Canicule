@@ -10,7 +10,8 @@ namespace Canicule
 
         [SerializeField] private SleepData m_sleepData;
         [SerializeField] private float m_roomTemperature;
- 
+        [SerializeField] private float m_sleepDenyHourMin = 18;
+        [SerializeField] private float m_sleepDenyHourMax = 22;
 
         [SerializeField] private SleepingUIPhase m_sleepingUIPhase;
 
@@ -58,6 +59,16 @@ namespace Canicule
         // Checkes if the player succeeded their sleep try
         public bool AttemptSleep()
         {
+            int hour = GameManager.GetNightDayManager().GetHour();
+
+            if(hour >= m_sleepDenyHourMin && m_sleepDenyHourMax >= hour)
+            {
+                BorsalinoTools.ScreenDebuggerTool.AddMessage("Cant Sleep it too early");
+                m_bCanAttempSleep = false;
+                m_bIsSleepTimerRunning = true;
+                return false;
+            }
+
             m_roomTemperature = m_roomManager.GetCurrentRoomPlayer().GetHeatManager().GetDegree();
 
             if (m_bCanAttempSleep)
@@ -105,7 +116,7 @@ namespace Canicule
         {
             if (!m_bIsSleepTimerRunning) return;
 
-            m_sleepTimer -= Time.deltaTime;
+            m_sleepTimer -= TimerManager.GetDeltaTime();
 
             if (m_sleepTimer <= 0f)
             {

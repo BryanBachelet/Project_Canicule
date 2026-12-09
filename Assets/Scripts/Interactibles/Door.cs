@@ -2,11 +2,11 @@ using Canicule.Rooms;
 using UnityEngine;
 using FMODUnity;
 using System.Collections;
+using UnityEngine.UI;
 namespace Canicule
 {
     public class Door : InteractibleObject
     {
-        private bool m_bIsDoorOpen = false;
         private Animator m_animator;
 
         private const string openStateNameAnimator = "Open";
@@ -16,8 +16,13 @@ namespace Canicule
         [SerializeField] private GameObject m_draftVfx = null;
 
         [SerializeField] private TimerObject m_timerDrawDraftCloseDoor;
+        [SerializeField] private float m_minDoorDraftOffsetTimer = 0;
+        [SerializeField] private float m_maxDoorDraftOffsetTimer = 0;
+        [SerializeField] private float m_timerBeforeStartSlammingTest = 0;
         [SerializeField] private float m_rateDoorCloseOfDraft = .1f;
         private bool m_isDoorSlamming = false;
+
+        private DoorShareBehavior m_doorShareBehavior;
 
         //--- Temp ---
         private int m_drawBeforeSucess;
@@ -26,20 +31,41 @@ namespace Canicule
 
         public override void Start()
         {
+          
             base.Start();
-            
+        }
+
+        public void InitDoor()
+        {
             m_animator = GetComponent<Animator>();
             m_doorGeneral = GetComponentInParent<DoorGeneral>();
             m_doorSlamEmitter = GetComponent<StudioEventEmitter>();
 
             SetAnimatorBools();
-            m_roomOwner.OnDraftCreate.AddListener(OnDraftCreated);
-            m_roomOwner.OnDraftDelete.AddListener(OnDraftDestroy);
+            m_doorShareBehavior = m_doorGeneral.GetDoorShareBehavior();
+            m_doorShareBehavior.OnDoorSlam.AddListener(SlamDoor);
+            m_doorShareBehavior.OnDraftActive.AddListener(OnDraftActive);
+            m_doorShareBehavior.OnDoorChanged.AddListener(OnDoorChangeState);
+        }
+
+        public void FillDoorShareData(ref DoorShareData data)
+        {
+            data.rateDoorSlam = m_rateDoorCloseOfDraft;
+            data.minDrawTimerSlam = m_minDoorDraftOffsetTimer;
+            data.maxDrawTimerSlam = m_maxDoorDraftOffsetTimer;
+            data.timerDrawDraftCloseDoor = m_timerDrawDraftCloseDoor;
+            data.timerBeforeStartSlammingTest = m_timerBeforeStartSlammingTest;
         }
 
         protected override void Interact()
         {
-            if (!m_bIsDoorOpen)
+            m_doorShareBehavior.DoorInteraction();
+            base.Interact();
+        }
+
+        public void OnDoorChangeState(bool state)
+        {
+            if (state)
             {
                 OpenDoor();
             }
@@ -47,28 +73,23 @@ namespace Canicule
             {
                 CloseDoor();
             }
-            m_doorGeneral.OpenLinkDoor();
-
-            base.Interact();
         }
 
         private void OpenDoor()
         {
-            m_bIsDoorOpen = true;
             SwitchDoorState();
             m_doorGeneral.OnDoorOpened?.Invoke();
         }
 
         private void CloseDoor()
         {
-            m_bIsDoorOpen = false;
             SwitchDoorState();
             m_doorGeneral.OnDoorClosed?.Invoke();
         }
 
         private void SwitchDoorState()
         {
-            if (m_bIsDoorOpen)
+            if (m_doorShareBehavior.IsOpen())
             {
                 m_doorGeneral.ActiveTP();
             }
@@ -80,71 +101,23 @@ namespace Canicule
             SetAnimatorBools();
         }
 
-        public void SetDoorOpen()
-        {
-            if (!m_bIsDoorOpen)
-            {
-                OpenDoor();
-            }
-            else
-            {
-                CloseDoor();
-            }
-        }
-
-        public override void Update()
-        {
-            base.Update();
-
-            if (!m_bIsDoorOpen && !m_roomOwner.gameObject.activeSelf)
-            {
-                return;
-            }
-            UpdateDraftDoor();
-            
-        }
-
         public void OnEnable()
         {
             SetAnimatorBools();
         }
-
   
         private void SetAnimatorBools()
         {
-            if (!m_animator) return;
+            if (!m_animator || null == m_doorShareBehavior) return;
 
-            m_animator.SetBool(openStateNameAnimator, m_bIsDoorOpen);
-            m_animator.SetBool(openingStateNameAnimator, m_bIsDoorOpen);
-            m_animator.Update(Time.deltaTime);
-        }
-
-        private void UpdateDraftDoor()
-        {
-            if (!m_roomOwner.IsRoomAerate() || !IsOpen() || !m_doorGeneral.GetRoonLink().IsRoomAerate()) return;
-
-            if (m_timerDrawDraftCloseDoor.UpdateTimer())
-            {
-                float draw = Random.Range(0.0f, 1.0f);
-
-                if (m_rateDoorCloseOfDraft > draw)
-                {
-                    SlamDoor();
-                    m_drawBeforeSucess = 0;
-                }
-                else
-                {
-                    m_drawBeforeSucess++;
-                }
-            }
+            m_animator.SetBool(openStateNameAnimator, m_doorShareBehavior.IsOpen());
+            m_animator.SetBool(openingStateNameAnimator, m_doorShareBehavior.IsOpen());
+            m_animator.Update(TimerManager.GetDeltaTime());
         }
 
         private void SlamDoor()
         {
-            return;
-
             CloseDoor();
-            m_doorGeneral.OpenLinkDoor();
             m_isDoorSlamming = true;
         }
 
@@ -158,20 +131,23 @@ namespace Canicule
 
 
         public bool IsDraftActive() { return m_roomOwner.IsRoomAerate(); }
-        public bool IsOpen() { return m_bIsDoorOpen; }
+        public bool IsOpen() { return m_doorShareBehavior.IsOpen(); }
 
 
-        public void OnDraftCreated()
+
+        private void OnDraftActive(bool state)
         {
-            if(IsOpen() && m_doorGeneral.GetRoonLink().IsRoomAerate())
-            {
-                m_draftVfx.SetActive(true);
-            }
-           
+            m_draftVfx.SetActive(state);
         }
-        public void OnDraftDestroy()
+
+        public float GetSlamDoorRate()
         {
-            m_draftVfx.SetActive(false);
+            return m_rateDoorCloseOfDraft;
+        }
+
+        public TimerObject GetSlamTimerObject()
+        {
+            return m_timerDrawDraftCloseDoor;
         }
     }
 }

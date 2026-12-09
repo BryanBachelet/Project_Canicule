@@ -27,21 +27,25 @@ namespace Canicule.Rooms
         private Room m_currentRoomPlayer;
         private Room m_currentRoomMonster;
 
+        [SerializeField] private RoomPostProcessFeedback m_roomPostProcess;
         [SerializeField] private EnvirommentHeatSource m_envirommentHeatSource;
 
         [Header("Debug Parameters")]
-        [SerializeField] private bool m_activeRoomDebug = false;
+        [SerializeField] private bool m_activeRoomDegreeDebug = false;
         [SerializeField] private bool m_showDebugCurrentRoom = false;
 
         [HideInInspector] public UnityEvent<Room> OnPlayerChangeRoom;
 
-
         #region Unity Function
         public void Update()
         {
-            if(m_currentRoomPlayer && m_showDebugCurrentRoom)
+            if (m_currentRoomPlayer && m_showDebugCurrentRoom)
             {
                 float degree = m_currentRoomPlayer.GetHeatManager().GetDegree();
+                if (m_roomPostProcess)
+                {
+                    m_roomPostProcess.UpdateRoomTemperature(degree);
+                }
                 ScreenDebuggerTool.AddMessage($"Current Temperature : {degree}");
             }
         }
@@ -56,7 +60,7 @@ namespace Canicule.Rooms
         {
             m_currentRoomMonster = newRoom;
         }
-        
+
         public void RegisterRoom(Room roomToRegister)
         {
             if (m_roomList.Contains(roomToRegister))
@@ -64,7 +68,7 @@ namespace Canicule.Rooms
 
             m_roomList.Add(roomToRegister);
 
-            if (m_activeRoomDebug)
+            if (m_activeRoomDegreeDebug)
             {
                 Debug.Log($"[Room] Add room {roomToRegister.gameObject.name}");
             }
@@ -77,7 +81,7 @@ namespace Canicule.Rooms
 
             m_roomList.Remove(roomToRemove);
 
-            if (m_activeRoomDebug)
+            if (m_activeRoomDegreeDebug)
             {
                 Debug.Log($"[Room] Remove room {roomToRemove.gameObject.name}");
             }
@@ -99,20 +103,20 @@ namespace Canicule.Rooms
 
             return m_roomValid.ToArray();
         }
-        
+
         public Room GetCurrentRoomPlayer() { return m_currentRoomPlayer; }
         public Room GetCurrentRoomMonster() { return m_currentRoomMonster; }
 
         #region Navigation Functions 
-        
+
         public List<RoomConnection> ComputeRoomNavigation(Room dest, Room start)
         {
-            if(dest == null || start ==null)
+            if (dest == null || start == null)
             {
                 throw new System.NullReferenceException("[Navigation] One of the room is null");
             }
 
-            if(dest == start)
+            if (dest == start)
             {
                 Debug.LogWarning("[Navigation] Destination and Start are the same room");
                 return null;
@@ -120,14 +124,14 @@ namespace Canicule.Rooms
 
             List<RoomConnection> roomsPath = new List<RoomConnection>();
 
-            Stack<RoomNavData> openRoom =new Stack<RoomNavData>();
+            Stack<RoomNavData> openRoom = new Stack<RoomNavData>();
 
             RoomNavData startRoomNavData = new RoomNavData(start);
 
             openRoom.Push(startRoomNavData);
-            while(openRoom.Count != 0)
+            while (openRoom.Count != 0)
             {
-                RoomNavData currentRoom = openRoom.Pop(); 
+                RoomNavData currentRoom = openRoom.Pop();
                 RoomConnection[] currentRoomsConnection = currentRoom.room.GetRoomsConnection();
 
                 float lowerF = float.MaxValue;
@@ -147,7 +151,7 @@ namespace Canicule.Rooms
 
                     float f = q + h;
 
-                    if(!roomsPath.Contains(currentRoomsConnection[i]) && f < lowerF )
+                    if (!roomsPath.Contains(currentRoomsConnection[i]) && f < lowerF)
                     {
                         nextRoomNavData = new RoomNavData(currentRoomsConnection[i].roomLink);
                         nextRoomNavData.f = f;
@@ -170,6 +174,15 @@ namespace Canicule.Rooms
         #endregion
 
         #region Debug Functions
+        public void OnDrawGizmos()
+        {
+            if (!m_activeRoomDegreeDebug) return;
+
+            for (int i = 0; i < m_roomList.Count; i++)
+            {
+                BorsalinoTools.ScreenDebuggerTool.AddMessage($"{m_roomList[i].name} degree: {m_roomList[i].GetRoomDegree()}", 2.0f, Color.white, $"{i}");
+            }
+        }
         #endregion
     }
 }

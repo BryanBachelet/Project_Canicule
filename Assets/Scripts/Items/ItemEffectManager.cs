@@ -119,7 +119,7 @@ namespace Canicule
         {
             if (b_isTemperatureTimerRunning)
             {
-                m_roomTemperatureModifierTimer -= Time.deltaTime;
+                m_roomTemperatureModifierTimer -= TimerManager.GetDeltaTime();
 
                 if (m_roomTemperatureModifierTimer < 0f)
                 {
@@ -154,7 +154,7 @@ namespace Canicule
         {
             if (b_isGainTimerRunning)
             {
-                m_gainModifierTimer -= Time.deltaTime;
+                m_gainModifierTimer -= TimerManager.GetDeltaTime();
 
                 if (m_gainModifierTimer < 0f)
                 {

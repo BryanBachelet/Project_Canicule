@@ -12,16 +12,65 @@ namespace Canicule
 
         [HideInInspector] public UnityEvent OnDoorClosed;
         [HideInInspector] public UnityEvent OnDoorOpened;
+
+        private DoorShareBehavior m_doorShareBehavior = null;
+        private bool m_isMainObject = false;
+
+        #region Unity Functions
         private void Awake()
         {
             m_doorCmpt = GetComponentInChildren<Door>();
             m_teleporterCmpt = GetComponentInChildren<Teleporter>();
             m_doorLink = m_teleporterCmpt.GetDoorTransformLink().GetComponent<DoorGeneral>();
+
         }
 
-        public void OpenLinkDoor()
+        private void Start()
         {
-            m_doorLink.m_doorCmpt.SetDoorOpen();
+            InitDoorShareBehavior();
+            InitDoorComponents();
+        }
+
+        private void Update()
+        {
+            if (!m_isMainObject) return;
+
+            m_doorShareBehavior.UpdateDoorSlam();
+        }
+
+        #endregion
+
+        private void InitDoorShareBehavior()
+        {
+            if (null == m_doorShareBehavior)
+            {
+                DoorShareData doorShareData = new DoorShareData();
+                doorShareData.doorGeneralMain = this;
+                doorShareData.doorGeneralSecond = m_doorLink;
+                m_doorCmpt.FillDoorShareData(ref doorShareData);
+
+                DoorShareBehavior doorShareBehavior = new DoorShareBehavior(doorShareData);
+                SetDoorShareData(doorShareBehavior);
+                m_doorLink.SetDoorShareData(doorShareBehavior);
+                m_isMainObject = true;
+            }
+            else
+            {
+                m_isMainObject = false;
+            }
+        }
+
+        private void InitDoorComponents()
+        {
+            m_doorCmpt.InitDoor();
+            m_teleporterCmpt.InitTeleporter();
+        }
+
+
+
+        private void SetDoorShareData(DoorShareBehavior doorShareData)
+        {
+            m_doorShareBehavior = doorShareData;
         }
 
         public bool HasDraft()
@@ -29,7 +78,11 @@ namespace Canicule
             return m_doorCmpt.IsDraftActive();
         }
 
-        public bool IsDoorOpen() { return m_doorCmpt.IsOpen(); }
+        public bool IsDoorOpen()
+        {
+            return m_doorCmpt.IsOpen();
+        }
+
         public void ActiveTP()
         {
             m_teleporterCmpt.ActiveTeleportCollider();
@@ -40,9 +93,9 @@ namespace Canicule
             m_teleporterCmpt.DeactiveTeleportCollider();
         }
 
-        public Room GetRoonLink()
+        public DoorShareBehavior GetDoorShareBehavior()
         {
-            return m_doorLink.m_teleporterCmpt.GetOwnerRoom();
+            return m_doorShareBehavior;
         }
 
     }

@@ -43,10 +43,14 @@ namespace Canicule
 
         #region Unity Function
 
-        public virtual void Start()
+        public void Awake()
         {
             GameManager.RegisterObject(this);
             m_roomOwner = GetComponentInParent<Rooms.Room>();
+        }
+
+        public virtual void Start()
+        { 
             if (m_rendererCmpt)
             {
                 m_rendererCmpt.material = new Material(m_rendererCmpt.material);
@@ -95,7 +99,7 @@ namespace Canicule
 
             if (interactionTimer < interactionDuration)
             {
-                interactionTimer += Time.deltaTime;
+                interactionTimer += TimerManager.GetDeltaTime();
             }
             else
             {

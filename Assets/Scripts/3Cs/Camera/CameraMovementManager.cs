@@ -49,7 +49,7 @@ namespace Canicule
                 m_camera.transform.position.z);
 
             m_camera.gameObject.transform.position = Vector3.Lerp(m_camera.gameObject.transform.position, 
-                targetPos, m_cameraLerpSpeed * Time.deltaTime);
+                targetPos, m_cameraLerpSpeed * TimerManager.GetDeltaTime());
         }
 
         // Updates camera zoom function of exhaustion ratio
@@ -57,7 +57,7 @@ namespace Canicule
         {
             float start = m_camera.orthographicSize;
             float target = cameraData.cameraZoomOverExhaustion.Evaluate(m_exhaustionManager.exhaustionRatio);
-            m_camera.orthographicSize = Mathf.Lerp(start, target, cameraData.zoomLerpSpeed * Time.deltaTime);
+            m_camera.orthographicSize = Mathf.Lerp(start, target, cameraData.zoomLerpSpeed * TimerManager.GetDeltaTime());
         }
 
         private void UpdateCameraLerpSpeed()

@@ -55,7 +55,7 @@ namespace Canicule
                 }
                 else
                 {
-                    m_cancelTimer += Time.deltaTime;
+                    m_cancelTimer += TimerManager.GetDeltaTime();
                     return;
                 }
 

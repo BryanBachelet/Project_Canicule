@@ -2,6 +2,7 @@ using Canicule.Rooms;
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Events;
 using static Canicule.DraftBehavior;
 
 namespace Canicule
@@ -201,6 +202,9 @@ namespace Canicule
 
         private const int m_maxDepthSearchVentilateRoom = 3;
         private const int m_minVentilationRoomCount = 2;
+
+        public float onSlamDrawPauseDuration = 10;
+        public UnityEvent<float> OnDraftEnded;
 
         [Header("Debugs")]
         [SerializeField] private bool m_activeDraftDebugInfo = false;
@@ -487,6 +491,7 @@ namespace Canicule
             {
                 m_draftData.Remove(draft);
                 draft.DestroyDraft();
+                OnDraftEnded?.Invoke(onSlamDrawPauseDuration);
 
                 if (m_activeDraftDebugInfo)
                     Debug.Log("[Draft] Draft has been destroy");
@@ -511,7 +516,7 @@ namespace Canicule
                 {
                     m_draftData.Remove(draft);
                     draft.DestroyDraft();
-
+                    OnDraftEnded?.Invoke(onSlamDrawPauseDuration);
                     if (m_activeDraftDebugInfo)
                         Debug.Log("[Draft] Draft has been destroy");
 
@@ -531,21 +536,23 @@ namespace Canicule
                 ventilatedRoomCount = 1;
             }
 
-            FindRoomVentiliate(roomTested, ref ventilatedRoomCount, depthFunc);
+            List<Room> excludeList = new List<Room>();
+            FindRoomVentiliate(roomTested, ref ventilatedRoomCount, depthFunc, excludeList);
             return !(ventilatedRoomCount >= 2);
         }
 
 
-        private void FindRoomVentiliate(Room starter, ref int ventilatedRoomCount, int depth)
+        private void FindRoomVentiliate(Room starter, ref int ventilatedRoomCount, int depth, List<Room> excludeRoom)
         {
             depth++;
             if (depth == m_maxDepthSearchVentilateRoom) return;
+
             RoomConnection[] roomConnections = starter.GetRoomsConnection();
             for (int i = 0; i < roomConnections.Length; i++)
             {
-                if (!roomConnections[i].IsDoorOpen()) continue;
-
                 Room roomLink = roomConnections[i].roomLink;
+                if (!roomConnections[i].IsDoorOpen() || excludeRoom.Contains(roomLink)) continue;
+
                 if (roomLink.IsRoonVentilate())
                 {
                     ventilatedRoomCount++;
@@ -556,7 +563,8 @@ namespace Canicule
                 }
                 else
                 {
-                    FindRoomVentiliate(roomLink, ref ventilatedRoomCount, depth);
+                    excludeRoom.Add(starter);
+                    FindRoomVentiliate(roomLink, ref ventilatedRoomCount, depth, excludeRoom);
                 }
             }
         }

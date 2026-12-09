@@ -8,11 +8,11 @@ namespace Canicule
         {
             if(exhaustion <= target)
             {
-                exhaustion += upSpeed * Time.deltaTime;
+                exhaustion += upSpeed * TimerManager.GetDeltaTime();
             }
             else
             {
-                exhaustion -= downSpeed * Time.deltaTime;
+                exhaustion -= downSpeed * TimerManager.GetDeltaTime();
             }
 
             return exhaustion;

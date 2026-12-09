@@ -31,6 +31,11 @@ namespace Canicule
 
         [HideInInspector] public UnityAction<int> OnHourChange;
 
+        [Header("Debugs")]
+        [SerializeField] private bool m_activeDebugHour;
+        [SerializeField] private bool m_activeCustomNightStarting = false;
+        [SerializeField] private int m_dayStarter = 1;
+
         #region Unity Methods
         private void OnEnable()
         {
@@ -44,6 +49,13 @@ namespace Canicule
 
         private void Start()
         {
+#if UNITY_EDITOR || UNITY_DEVELOPMENT
+            if(m_activeCustomNightStarting)
+            {
+                m_dayCount = m_dayStarter;
+            }
+#endif
+
             InitComponent();
             StartNight();
         }
@@ -68,12 +80,12 @@ namespace Canicule
 
         private void ComputeNightRatio()
         {
-            m_nightTotalTimer += Time.deltaTime;
+            m_nightTotalTimer += TimerManager.GetDeltaTime();
             m_nightRatio = m_nightTotalTimer / m_nightTotalDuration;
         }
         private void UpdateHour()
         {
-            m_hourTimer += Time.deltaTime;
+            m_hourTimer += TimerManager.GetDeltaTime();
             if (m_hourTimer > m_hourDuration)
             {
                 m_hourTimer = 0;
@@ -84,7 +96,7 @@ namespace Canicule
         private void AddHour()
         {
             m_currentHour++;
-            if (m_currentHour > m_maxHour)
+            if (m_currentHour >= m_maxHour)
             {
                 m_currentHour = m_maxHour - m_currentHour;
             }
@@ -93,7 +105,7 @@ namespace Canicule
 
             if (m_currentHour == m_nightEndHour)
             {
-                FinishNight();
+                GameManager.RequestToSwitchGamePhase();
             }
         }
 
@@ -203,6 +215,15 @@ namespace Canicule
         public bool GetIsNightActive()
         {
             return m_isNightActive;
+        }
+        #endregion
+
+        #region Debugs Functions
+        public void OnDrawGizmos()
+        {
+            if (!m_activeDebugHour) return;
+
+            BorsalinoTools.ScreenDebuggerTool.AddMessage($"Hour : {GetDispayableHour()}");
         }
         #endregion
     }
