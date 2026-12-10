@@ -92,8 +92,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 370eceee2cfe9af4593cec3b01a6bb56, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Canicule.Rooms.RoomManager
+  m_roomPostProcess: {fileID: 0}
   m_envirommentHeatSource: {fileID: 0}
-  m_activeRoomDebug: 0
+  m_activeRoomDegreeDebug: 0
   m_showDebugCurrentRoom: 1
   OnPlayerChangeRoom:
     m_PersistentCalls:
@@ -150,7 +151,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 27ca0d676b9638c49bd05bf587f3310f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Canicule.ExhaustionManager
-  exhaustionData: {fileID: 11400000, guid: f1350ba95215f864b9a6e7de91f3f6b7, type: 2}
+  exhaustionData: {fileID: 11400000, guid: f5ae1067171dbf84ea3a047f3cc25dec, type: 2}
   m_nightRatio: 0
   m_roomTemperature: 0
   exhaustionRatio: 0
@@ -262,6 +263,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Canicule.SleepManager
   m_sleepData: {fileID: 11400000, guid: 9fa559466976ff247a99cba8e6b9b451, type: 2}
   m_roomTemperature: 0
+  m_sleepDenyHourMin: 18
+  m_sleepDenyHourMax: 22
   m_sleepingUIPhase: {fileID: 0}
   m_alwaysSucceedSleep: 0
 --- !u!114 &6443054003133940021
@@ -312,6 +315,9 @@ MonoBehaviour:
   m_nightEndHour: 8
   m_letterHour: h
   m_morningHour: 9
+  m_activateDebug: 0
+  m_activeCustomNightStarting: 0
+  m_dayStarter: 1
 --- !u!114 &2394902231535143013
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -406,5 +412,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Canicule.DraftManager
   m_reduceDegreePerRoom: 0.2
+  onSlamDrawPauseDuration: 10
+  OnDraftEnded:
+    m_PersistentCalls:
+      m_Calls: []
   m_activeDraftDebugInfo: 0
   m_activeVisualDraftDebug: 0
