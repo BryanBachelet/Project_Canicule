@@ -4,6 +4,7 @@ using UnityEngine;
 
 namespace Canicule
 {
+
     public class ExhaustionManager : MonoBehaviour
     {
         #region Fields
@@ -71,37 +72,37 @@ namespace Canicule
         // Update is called once per frame
         void Update()
         {
-            if (m_bCanBeExhausted)
+            if (!m_bCanBeExhausted) return;
+
+            m_roomTemperature = m_roomManager.GetCurrentRoomPlayer().GetHeatManager().GetDegree();
+            m_nightRatio = m_nightDayManager.GetNightRatio();
+
+            // General
+            exhaustion = ComputeExhaustion();
+            exhaustionRatio = ComputeExhaustionRatio(exhaustionRatio, exhaustion, exhaustionData.maxExhaustion);
+
+            // Sleep
+            if (m_bCanBeSleepExhausted && m_nightDayManager.GetIsNightActive())
             {
-                m_roomTemperature = m_roomManager.GetCurrentRoomPlayer().GetHeatManager().GetDegree();
-                m_nightRatio = m_nightDayManager.GetNightRatio();
-
-                // General
-                exhaustion = ComputeExhaustion();
-                exhaustionRatio = ComputeExhaustionRatio(exhaustionRatio, exhaustion, exhaustionData.maxExhaustion);
-
-                // Sleep
-                if (m_bCanBeSleepExhausted && m_nightDayManager.GetIsNightActive())
-                {
-                    sleepExhaustion = ComputeSleepExhaustion();
-                }
-                // Hunger
-                if (m_bCanBeHungerExhausted && m_nightDayManager.GetIsNightActive())
-                {
-                    hungerExhaustion = ComputeHungerExhaustion();
-                }
-                // Thirst
-                if (m_bCanBeThirstExhausted && m_nightDayManager.GetIsNightActive())
-                {
-                    thirstExhaustion = ComputeThirstExhaustion();
-                }
-                // Body Temperature
-                if (m_bCanBeBodyTemperatureExhausted && m_nightDayManager.GetIsNightActive())
-                {
-                    bodyTemperatureExhaustion = ComputeBodyTemperatureExhaustion();
-                }
-
+                sleepExhaustion = ComputeSleepExhaustion();
             }
+            // Hunger
+            if (m_bCanBeHungerExhausted && m_nightDayManager.GetIsNightActive())
+            {
+                hungerExhaustion = ComputeHungerExhaustion();
+            }
+            // Thirst
+            if (m_bCanBeThirstExhausted && m_nightDayManager.GetIsNightActive())
+            {
+                thirstExhaustion = ComputeThirstExhaustion();
+            }
+            // Body Temperature
+            if (m_bCanBeBodyTemperatureExhausted && m_nightDayManager.GetIsNightActive())
+            {
+                bodyTemperatureExhaustion = ComputeBodyTemperatureExhaustion();
+            }
+
+
         }
         #endregion
 
@@ -218,6 +219,7 @@ namespace Canicule
         #region Body Temperature
         private float ComputeBodyTemperatureExhaustion()
         {
+
             return m_bodyTemperatureExhaustionManager.ModifyExhaustionOverTime(
                         bodyTemperatureExhaustion,
                         exhaustionData.bodyTemperatureOverTargetTemperature.Evaluate(m_roomTemperature + m_roomTemperatureModifier),

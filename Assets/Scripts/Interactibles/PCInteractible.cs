@@ -6,8 +6,9 @@ namespace Canicule
     {
         private PCUIManager m_pcUIManager;
 
-        private void Awake()
+        public override void Awake()
         {
+            base.Awake();
             m_pcUIManager = FindAnyObjectByType<PCUIManager>();
         }
 
