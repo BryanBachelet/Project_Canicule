@@ -7,6 +7,7 @@ namespace Canicule
     {
         public AnimationCurve sleepChanceOverRoomTemperature;
         public float sleepCooldown = 2f;
+        public Vector2 sleepDenyHourRange;
 
     }
 }

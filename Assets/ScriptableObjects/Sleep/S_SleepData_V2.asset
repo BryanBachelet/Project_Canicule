@@ -37,3 +37,4 @@ MonoBehaviour:
     m_PostInfinity: 2
     m_RotationOrder: 4
   sleepCooldown: 180
+  sleepDenyHourRange: {x: 18, y: 22}

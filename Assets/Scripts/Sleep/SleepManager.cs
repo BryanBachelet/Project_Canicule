@@ -61,7 +61,7 @@ namespace Canicule
         {
             int hour = GameManager.GetNightDayManager().GetHour();
 
-            if(hour >= m_sleepDenyHourMin && m_sleepDenyHourMax >= hour)
+            if(hour >= m_sleepData.sleepDenyHourRange.x && m_sleepData.sleepDenyHourRange.y >= hour)
             {
                 BorsalinoTools.ScreenDebuggerTool.AddMessage("Cant Sleep it too early");
                 m_bCanAttempSleep = false;
