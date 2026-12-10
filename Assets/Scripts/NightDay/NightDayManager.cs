@@ -32,7 +32,7 @@ namespace Canicule
         [HideInInspector] public UnityAction<int> OnHourChange;
 
         [Header("Debugs")]
-        [SerializeField] private bool m_activeDebugHour;
+        [SerializeField] private bool m_activateDebug;
         [SerializeField] private bool m_activeCustomNightStarting = false;
         [SerializeField] private int m_dayStarter = 1;
 
@@ -221,8 +221,9 @@ namespace Canicule
         #region Debugs Functions
         public void OnDrawGizmos()
         {
-            if (!m_activeDebugHour) return;
+            if (!m_activateDebug) return;
 
+            BorsalinoTools.ScreenDebuggerTool.AddMessage($"Day : {GetDay()}");
             BorsalinoTools.ScreenDebuggerTool.AddMessage($"Hour : {GetDispayableHour()}");
         }
         #endregion

@@ -72,6 +72,14 @@ namespace Canicule
         // Update is called once per frame
         void Update()
         {
+            if(exhaustion >= exhaustionData.maxExhaustion)
+            {
+                GameManager.LaunchLose();
+                GameManager.GetGameManager().PauseGame();
+                Debug.Log("[Exhaustion Manager] Player died from exhaustion");
+                return;
+            }
+
             if (!m_bCanBeExhausted) return;
 
             m_roomTemperature = m_roomManager.GetCurrentRoomPlayer().GetHeatManager().GetDegree();
